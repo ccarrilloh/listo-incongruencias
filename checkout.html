@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago seguro — Glitched Box</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+  <link rel="stylesheet" href="gb-core.css" />
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER SIMPLIFICADO (modo checkout) ===== -->
+  <header class="co-header">
+    <div class="co-header__inner">
+      <a href="index.html" class="co-header__logo" aria-label="Glitched Box — inicio">
+        <img
+          src="images/logo_glitchedbox_horizontal.svg"
+          alt="Glitched Box"
+          id="checkoutLogo"
+          data-logo-dark="images/logo_glitchedbox_horizontal.svg"
+          data-logo-light="images/logo_glitchedbox_horizontal_black.svg"
+          height="28"
+        />
+      </a>
+
+      <div class="co-header__center">
+        <span class="co-header__label">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+          Pago seguro
+        </span>
+      </div>
+
+      <div class="co-header__actions">
+        <!-- Theme toggle -->
+        <label class="theme-switch theme-switch--sm" aria-label="Cambiar tema">
+          <input id="themeToggle" type="checkbox" class="theme-switch__checkbox" data-theme-toggle aria-label="Cambiar tema">
+          <div class="theme-switch__container" aria-hidden="true">
+            <div class="theme-switch__clouds"></div>
+            <div class="theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.8 3c-.8.9-1.7 1.3-2.8 1.4 1.1.1 2 .5 2.8 1.4.8.9 1.2 1.9 1.2 3.1 0-.8.2-1.5.5-2.1.4-.7.9-1.2 1.5-1.6.6-.4 1.3-.6 2.1-.6-1.1-.1-2.1-.5-2.9-1.4C137.4 2.2 137 1.2 137 0c0 1.2-.4 2.2-1.2 3ZM31 23.4c1.1-.1 2-.5 2.8-1.4.8-.9 1.2-1.8 1.2-3 0 1.2.4 2.1 1.2 3 .8.9 1.7 1.3 2.8 1.4-.7 0-1.4.2-2 .6-.6.4-1.1.9-1.5 1.6-.4.7-.5 1.4-.5 2.1 0-1.2-.4-2.2-1.2-3.1-.8-.9-1.7-1.3-2.8-1.4Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="theme-switch__circle-container">
+              <div class="theme-switch__sun-moon-container">
+                <div class="theme-switch__moon">
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="co-main">
+    <div class="co-layout">
+
+      <!-- ── COLUMNA IZQUIERDA: Formulario ── -->
+      <div class="co-form-col">
+
+        <!-- ════════════════════════════════
+             PASO 1: DATOS PERSONALES
+        ════════════════════════════════ -->
+        <section class="co-step" id="step1" data-step="1">
+          <!-- Header del paso -->
+          <div class="co-step__header">
+            <div class="co-step__number">1</div>
+            <h2 class="co-step__title">¿A quién va dirigido este pedido?</h2>
+          </div>
+
+          <!-- Contenido activo -->
+          <div class="co-step__body" id="step1Body">
+            <p class="co-step__subtitle">Usaremos estos detalles para mantenerte informado sobre tu entrega.</p>
+
+            <div class="co-form-row">
+              <div class="co-form-group">
+                <input
+                  type="text"
+                  id="firstName"
+                  class="co-input"
+                  placeholder="Nombre"
+                  value="Carlos"
+                  autocomplete="given-name"
+                  required
+                />
+                <span class="co-input-error" id="firstNameError"></span>
+              </div>
+              <div class="co-form-group">
+                <input
+                  type="text"
+                  id="lastName"
+                  class="co-input"
+                  placeholder="Apellidos"
+                  value="Carrillo Herrera"
+                  autocomplete="family-name"
+                  required
+                />
+                <span class="co-input-error" id="lastNameError"></span>
+              </div>
+            </div>
+
+            <div class="co-form-group">
+              <input
+                type="email"
+                id="email"
+                class="co-input"
+                placeholder="Correo electrónico"
+                value="carlos_charlie@hotmail.com"
+                autocomplete="email"
+                required
+              />
+              <span class="co-input-error" id="emailError"></span>
+            </div>
+
+            <div class="co-form-group">
+              <input
+                type="tel"
+                id="phone"
+                class="co-input"
+                placeholder="Número de teléfono (10 dígitos)"
+                value="5521796700"
+                autocomplete="tel"
+                required
+              />
+              <span class="co-input-error" id="phoneError"></span>
+            </div>
+
+            <label class="co-checkbox">
+              <input type="checkbox" id="newsletter" class="co-checkbox__input" />
+              <span class="co-checkbox__box" aria-hidden="true"></span>
+              <span class="co-checkbox__label">Registrarme para recibir ofertas y actualizaciones por email</span>
+            </label>
+
+            <button type="button" class="co-btn co-btn--primary" id="continueToShipping">
+              Continuar a Envío
+            </button>
+          </div>
+
+          <!-- Resumen colapsado (visible después de completar paso 1) -->
+          <div class="co-step__summary" id="step1Summary" hidden>
+            <div class="co-step__summary-content">
+              <div class="co-step__summary-info" id="step1SummaryInfo">
+                <!-- llenado por JS -->
+              </div>
+              <button type="button" class="co-step__edit-btn" data-edit-step="1">Editar</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="co-step-divider"></div>
+
+        <!-- ════════════════════════════════
+             PASO 2: ENVÍO
+        ════════════════════════════════ -->
+        <section class="co-step co-step--locked" id="step2" data-step="2">
+          <div class="co-step__header">
+            <div class="co-step__number">2</div>
+            <h2 class="co-step__title co-step__title--muted">Confirma tu tipo de envío</h2>
+          </div>
+
+          <div class="co-step__body" id="step2Body" hidden>
+
+            <!-- Tipo de envío (solo domicilio) -->
+            <div class="co-shipping-type">
+              <div class="co-shipping-type__icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 9.5L12 3L21 9.5V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="co-shipping-type__info">
+                <span class="co-shipping-type__name">Enviar a domicilio</span>
+                <span class="co-shipping-type__count" id="shippingItemCount">2 artículos</span>
+              </div>
+            </div>
+
+            <h3 class="co-section-label">Dirección de envío</h3>
+
+            <!-- País (fijo México) -->
+            <div class="co-form-group">
+              <div class="co-input co-input--disabled co-input--select">
+                <span>México</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </div>
+            </div>
+
+            <div class="co-form-row">
+              <div class="co-form-group">
+                <input type="text" id="shipFirstName" class="co-input" placeholder="Nombre" value="Carlos" autocomplete="shipping given-name" required />
+                <span class="co-input-error" id="shipFirstNameError"></span>
+              </div>
+              <div class="co-form-group">
+                <input type="text" id="shipLastName" class="co-input" placeholder="Apellido" value="Carrillo Herrera" autocomplete="shipping family-name" required />
+                <span class="co-input-error" id="shipLastNameError"></span>
+              </div>
+            </div>
+
+            <div class="co-form-group">
+              <input type="tel" id="shipPhone" class="co-input" placeholder="Número de teléfono" value="5521796700" autocomplete="shipping tel" required />
+              <span class="co-input-error" id="shipPhoneError"></span>
+            </div>
+
+            <div class="co-form-group">
+              <input type="text" id="shipStreet" class="co-input" placeholder="Calle y número" autocomplete="shipping address-line1" required />
+              <span class="co-input-error" id="shipStreetError"></span>
+            </div>
+
+            <div class="co-form-group">
+              <input type="text" id="shipColonia" class="co-input" placeholder="Colonia" autocomplete="shipping address-line2" required />
+              <span class="co-input-error" id="shipColoniaError"></span>
+            </div>
+
+            <div class="co-form-group">
+              <input type="text" id="shipCity" class="co-input" placeholder="Ciudad" autocomplete="shipping address-level2" required />
+              <span class="co-input-error" id="shipCityError"></span>
+            </div>
+
+            <div class="co-form-row">
+              <div class="co-form-group">
+                <select id="shipState" class="co-input co-select" autocomplete="shipping address-level1" required>
+                  <option value="" disabled selected>Estado / Provincia</option>
+                  <option value="AGU">Aguascalientes</option>
+                  <option value="BCN">Baja California</option>
+                  <option value="BCS">Baja California Sur</option>
+                  <option value="CAM">Campeche</option>
+                  <option value="CHP">Chiapas</option>
+                  <option value="CHH">Chihuahua</option>
+                  <option value="COA">Coahuila</option>
+                  <option value="COL">Colima</option>
+                  <option value="DUR">Durango</option>
+                  <option value="GUA">Guanajuato</option>
+                  <option value="GRO">Guerrero</option>
+                  <option value="HID">Hidalgo</option>
+                  <option value="JAL">Jalisco</option>
+                  <option value="MEX">Estado de México</option>
+                  <option value="MIC">Michoacán</option>
+                  <option value="MOR">Morelos</option>
+                  <option value="NAY">Nayarit</option>
+                  <option value="NLE">Nuevo León</option>
+                  <option value="OAX">Oaxaca</option>
+                  <option value="PUE">Puebla</option>
+                  <option value="QUE">Querétaro</option>
+                  <option value="ROO">Quintana Roo</option>
+                  <option value="SLP">San Luis Potosí</option>
+                  <option value="SIN">Sinaloa</option>
+                  <option value="SON">Sonora</option>
+                  <option value="TAB">Tabasco</option>
+                  <option value="TAM">Tamaulipas</option>
+                  <option value="TLA">Tlaxcala</option>
+                  <option value="VER">Veracruz</option>
+                  <option value="YUC">Yucatán</option>
+                  <option value="ZAC">Zacatecas</option>
+                  <option value="CMX" selected>Ciudad de México</option>
+                </select>
+                <span class="co-input-error" id="shipStateError"></span>
+              </div>
+              <div class="co-form-group">
+                <input type="text" id="shipZip" class="co-input" placeholder="Código postal" maxlength="5" pattern="[0-9]{5}" autocomplete="shipping postal-code" required />
+                <span class="co-input-error" id="shipZipError"></span>
+              </div>
+            </div>
+
+            <!-- Método de entrega -->
+            <h3 class="co-section-label" style="margin-top: var(--size-6);">Método de entrega</h3>
+            <div class="co-delivery-option">
+              <input type="radio" id="deliveryStd" name="delivery" value="standard" class="co-radio__input" checked />
+              <label for="deliveryStd" class="co-delivery-option__label">
+                <div class="co-delivery-option__info">
+                  <span class="co-delivery-option__name">Estándar (3 a 7 días hábiles)</span>
+                  <span class="co-delivery-option__sub">Envío a Domicilio</span>
+                </div>
+                <span class="co-delivery-option__price" id="deliveryPrice">Gratis</span>
+              </label>
+            </div>
+
+            <button type="button" class="co-btn co-btn--primary" id="continueToPayment">
+              Guardar y continuar
+            </button>
+          </div>
+
+          <!-- Resumen colapsado paso 2 -->
+          <div class="co-step__summary" id="step2Summary" hidden>
+            <div class="co-step__summary-content">
+              <div class="co-step__summary-info" id="step2SummaryInfo">
+                <!-- llenado por JS -->
+              </div>
+              <button type="button" class="co-step__edit-btn" data-edit-step="2">Editar</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="co-step-divider"></div>
+
+        <!-- ════════════════════════════════
+             PASO 3: PAGO
+        ════════════════════════════════ -->
+        <section class="co-step co-step--locked" id="step3" data-step="3">
+          <div class="co-step__header">
+            <div class="co-step__number">3</div>
+            <h2 class="co-step__title co-step__title--muted">¿Cómo te gustaría pagar?</h2>
+          </div>
+
+          <div class="co-step__body" id="step3Body" hidden>
+
+            <!-- ── Selector de método de pago ── -->
+            <p class="co-section-label" style="margin-bottom: var(--size-4);">Métodos de pago</p>
+            <div class="co-pay-methods" role="group" aria-label="Método de pago">
+
+              <!-- Tarjeta — sin label -->
+              <button type="button" class="co-pay-chip co-pay-chip--active" data-method="card" aria-pressed="true" aria-label="Pagar con tarjeta">
+                <svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block">
+                  <rect width="28" height="20" rx="2" fill="#CDCDCD"/>
+                  <rect y="4" width="28" height="4" fill="#414141"/>
+                </svg>
+              </button>
+
+                            <!-- MercadoPago: dark=pluma_vertical.svg | light=color_vertical.svg — solo sección texto -->
+              <button type="button" class="co-pay-chip co-pay-chip--mp" data-method="mercadopago" aria-pressed="false" aria-label="Pagar con MercadoPago">
+                <svg class="mp-svg-dark" width="46" height="24" viewBox="130 362 455 168" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g>
+                        <path fill="#fff" d="m570.03,390.91c-5.21-6.54-13.13-9.8-23.75-9.8s-18.53,3.27-23.74,9.8c-5.22,6.53-7.83,14.25-7.83,23.16s2.61,16.81,7.83,23.26c5.21,6.43,13.13,9.65,23.74,9.65s18.54-3.22,23.75-9.65c5.22-6.45,7.82-14.19,7.82-23.26s-2.6-16.63-7.82-23.16Zm-12.92,37.48c-2.53,3.35-6.15,5.04-10.89,5.04s-8.36-1.69-10.91-5.04c-2.55-3.35-3.82-8.13-3.82-14.32s1.27-10.95,3.82-14.29c2.55-3.34,6.19-5.01,10.91-5.01s8.35,1.67,10.89,5.01c2.53,3.34,3.8,8.11,3.8,14.29s-1.27,10.97-3.8,14.32Z"/>
+                        <path fill="#fff" d="m436.75,385.44c-5.29-2.68-11.34-4.03-18.15-4.03-10.47,0-17.86,2.73-22.17,8.18-2.71,3.49-4.22,7.95-4.58,13.37h15.65c.38-2.4,1.15-4.29,2.31-5.69,1.61-1.89,4.36-2.84,8.23-2.84,3.46,0,6.08.48,7.88,1.45,1.78.96,2.68,2.72,2.68,5.26,0,2.09-1.16,3.61-3.49,4.61-1.3.57-3.46,1.04-6.48,1.42l-5.55.68c-6.3.8-11.08,2.13-14.32,3.99-5.92,3.41-8.88,8.93-8.88,16.55,0,5.87,1.83,10.41,5.52,13.61,3.67,3.21,8.34,4.55,13.98,4.81,35.38,1.58,34.98-18.64,35.3-22.84v-23.27c0-7.47-2.65-12.55-7.93-15.25Zm-8.22,35.32c-.11,5.42-1.66,9.15-4.64,11.2-2.99,2.05-6.24,3.07-9.78,3.07-2.24,0-4.14-.63-5.7-1.85-1.56-1.23-2.34-3.24-2.34-6.01,0-3.1,1.28-5.39,3.83-6.88,1.51-.87,3.99-1.61,7.45-2.2l3.69-.69c1.84-.35,3.28-.73,4.34-1.13,1.07-.38,2.1-.9,3.13-1.56v6.03Z"/>
+                        <path fill="#fff" d="m356.09,395.27c4.05,0,7.01,1.25,8.94,3.75,1.31,1.84,2.13,3.93,2.45,6.24h17.45c-.95-8.81-4.03-14.95-9.24-18.43-5.22-3.47-11.9-5.21-20.07-5.21-9.61,0-17.15,2.95-22.61,8.84-5.46,5.9-8.2,14.15-8.2,24.75,0,9.38,2.47,17.04,7.42,22.93,4.95,5.89,12.66,8.84,23.14,8.84s18.42-3.53,23.76-10.61c3.35-4.38,5.23-9.03,5.62-13.94h-17.39c-.36,3.25-1.37,5.9-3.06,7.94-1.67,2.03-4.5,3.06-8.5,3.06-5.63,0-9.47-2.57-11.5-7.72-1.12-2.75-1.69-6.38-1.69-10.91s.57-8.54,1.69-11.43c2.12-5.39,6.05-8.1,11.79-8.1Z"/>
+                        <path fill="#fff" d="m320.13,381.61c-35.85,0-33.72,31.73-33.72,31.73v32.23h16.27v-30.23c0-4.96.63-8.62,1.86-11.01,2.23-4.23,6.6-6.35,13.1-6.35.49,0,1.13.03,1.92.07.79.04,1.69.11,2.73.23v-16.55c-.72-.05-1.19-.07-1.39-.1-.21-.02-.46-.03-.77-.03Z"/>
+                        <path fill="#fff" d="m273.37,393.64c-2.81-4.16-6.38-7.21-10.68-9.15-4.31-1.92-9.15-2.88-14.52-2.88-9.06,0-16.42,2.85-22.1,8.56-5.67,5.72-8.52,13.92-8.52,24.63,0,11.43,3.15,19.67,9.44,24.74,6.28,5.06,13.54,7.61,21.76,7.61,9.96,0,17.71-3.01,23.24-9.02,2.99-3.16,4.86-6.29,5.65-9.38h-17.26c-.68.98-1.41,1.81-2.22,2.46-2.3,1.89-5.42,2.47-9.09,2.47-3.47,0-6.2-.52-8.66-2.07-4.06-2.5-6.35-6.72-6.59-12.91h45.01c.06-5.34-.11-9.43-.54-12.27-.74-4.84-2.4-9.1-4.92-12.77Zm-39.15,14.38c.58-4.02,2.03-7.2,4.3-9.56,2.29-2.35,5.5-3.53,9.65-3.53,3.81,0,7.01,1.11,9.59,3.34,2.57,2.22,4,5.48,4.3,9.75h-27.83Z"/>
+                        <path fill="#fff" d="m185.23,381.4c-7.55,0-14.08,3.31-18.47,8.61-4.17-5.3-10.59-8.61-18.48-8.61-15.89,0-26.13,11.67-26.13,27.12v37.06h14.87v-37.41c0-6.83,4.62-11.55,11.27-11.55,9.8,0,10.81,8.13,10.81,11.55v37.41h14.87v-37.41c0-6.83,4.73-11.55,11.26-11.55,9.8,0,10.93,8.13,10.93,11.55v37.41h14.85v-37.06c0-15.93-9.56-27.12-25.79-27.12Z"/>
+                        <path fill="#fff" d="m493.48,373.49l-.02,17.43c-1.81-2.92-4.17-5.2-7.08-6.83-2.9-1.64-6.23-2.47-9.98-2.47-8.13,0-14.6,3.03-19.46,9.06-4.86,6.05-7.29,14.77-7.29,25.31,0,9.15,2.47,16.65,7.4,22.49,4.93,5.83,14.6,8.39,23.19,8.39,29.95,0,29.6-25.68,29.6-25.68v-59.11s-16.37-1.75-16.37,11.41Zm-3.13,55.04c-2.37,3.4-5.86,5.1-10.43,5.1s-7.98-1.72-10.23-5.13c-2.25-3.43-3.37-8.41-3.37-14.11,0-5.3,1.1-9.72,3.31-13.29,2.21-3.57,5.67-5.36,10.4-5.36,3.1,0,5.82.98,8.17,2.94,3.81,3.25,5.73,9.09,5.73,16.64,0,5.4-1.2,9.81-3.58,13.21Z"/>
+                        <path fill="#fff" d="m257.85,474.35c-13.4-.63-20.16,2.56-24.57,5.93-6.09,4.65-9.8,11.53-9.8,22.52v56.51h7.88c2.11,0,4.22-.73,5.77-2.16,1.74-1.6,2.61-3.56,2.61-5.86v-21.12c1.92,3.31,4.45,5.74,7.65,7.32,3.03,1.41,6.53,2.12,10.51,2.12,7.49,0,13.64-2.98,18.41-8.97,4.78-6.15,7.17-14.15,7.17-24.06s-2.26-16.97-7.68-23.57c-4.38-5.34-11.04-8.35-17.94-8.66Zm5.55,46.38c-2.39,3.31-5.66,4.96-9.8,4.96-4.46,0-7.89-1.64-10.28-4.96-2.39-2.99-3.59-7.45-3.59-13.45,0-6.43,1.11-11.16,3.34-14.15,2.4-3.29,5.75-4.96,10.05-4.96s7.89,1.66,10.28,4.96c2.4,3.31,3.59,8.02,3.59,14.15,0,5.68-1.19,10.14-3.59,13.45Z"/>
+                        <path fill="#fff" d="m397.57,480.18c-5.53-4.19-11.18-6.38-20.89-6.12-9.86.27-17.03,3.03-21.49,9.07-4.46,6.05-6.68,13.95-6.68,23.68,0,8.33,1.68,15.04,5.04,20.17,3.37,5.1,7.4,8.6,12.1,10.47,4.68,1.89,9.42,2.28,14.2,1.19,4.77-1.11,8.57-3.84,11.39-8.24v3.99c-.32,5.03-1.53,8.8-3.63,11.32-2.13,2.5-4.47,4.04-7.06,4.59-2.56.54-5.16.24-7.73-.95-2.59-1.17-4.5-2.87-5.75-5.06h-17.14c4.44,13.34,12.41,19.23,26.77,20.27,23.16,1.67,30.54-17.94,30.52-28.52v-33.25c0-10.99-3.58-18.03-9.63-22.62Zm-6.81,32.66c-.63,3.68-1.64,6.4-3.06,8.12-2.97,4.08-7.6,5.53-13.84,4.37-6.27-1.19-9.4-7.2-9.4-18.03,0-5.03.93-9.51,2.82-13.45,1.88-3.91,5.47-5.89,10.79-5.89,3.91,0,6.89,1.42,8.92,4.24,2.04,2.83,3.34,6.05,3.88,9.67.55,3.61.5,7.27-.12,10.96Z"/>
+                        <path fill="#fff" d="m334.59,478.53c-5.29-2.67-11.34-4.03-18.15-4.03-10.47,0-17.85,2.73-22.15,8.19-2.7,3.48-4.22,7.94-4.58,13.36h15.65c.38-2.39,1.15-4.29,2.3-5.68,1.61-1.89,4.36-2.85,8.23-2.85,3.47,0,6.09.48,7.88,1.45,1.78.96,2.67,2.72,2.67,5.26,0,2.09-1.16,3.62-3.49,4.6-1.3.57-3.46,1.04-6.48,1.42l-5.54.67c-6.3.8-11.09,2.13-14.31,3.99-5.93,3.41-8.88,8.92-8.88,16.54,0,5.87,1.83,10.41,5.52,13.61,3.67,3.21,8.34,4.55,13.99,4.81,35.36,1.58,34.96-18.64,35.28-22.84v-23.27c0-7.46-2.63-12.54-7.92-15.24Zm-8.22,35.31c-.1,5.43-1.66,9.15-4.63,11.2-2.98,2.05-6.24,3.07-9.78,3.07-2.24,0-4.13-.63-5.7-1.85-1.56-1.23-2.34-3.23-2.34-6,0-3.1,1.28-5.39,3.83-6.87,1.52-.87,3.99-1.61,7.45-2.2l3.7-.69c1.84-.35,3.29-.72,4.33-1.12,1.07-.39,2.11-.91,3.14-1.56v6.03Z"/>
+                        <path fill="#fff" d="m468.71,483.67c-5.22-6.54-13.14-9.81-23.76-9.81s-18.52,3.26-23.73,9.81c-5.22,6.53-7.83,14.24-7.83,23.15s2.61,16.8,7.83,23.25c5.21,6.42,13.13,9.64,23.73,9.64s18.53-3.22,23.76-9.64c5.21-6.45,7.81-14.19,7.81-23.25s-2.6-16.62-7.81-23.15Zm-12.93,37.46c-2.53,3.36-6.15,5.05-10.87,5.05s-8.36-1.69-10.91-5.05c-2.56-3.35-3.83-8.12-3.83-14.31s1.27-10.95,3.83-14.29c2.54-3.34,6.18-5.01,10.91-5.01s8.35,1.67,10.87,5.01c2.53,3.34,3.79,8.1,3.79,14.29s-1.26,10.96-3.79,14.31Z"/>
+                </svg>
+                <svg class="mp-svg-light" width="46" height="24" viewBox="130 362 455 168" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path fill="#0a0080" d="m570.03,391.04c-5.21-6.54-13.13-9.8-23.75-9.8s-18.53,3.27-23.74,9.8c-5.22,6.53-7.83,14.25-7.83,23.16s2.61,16.81,7.83,23.26c5.21,6.43,13.13,9.65,23.74,9.65s18.54-3.22,23.75-9.65c5.22-6.45,7.82-14.19,7.82-23.26s-2.6-16.63-7.82-23.16Zm-12.92,37.48c-2.53,3.35-6.15,5.04-10.89,5.04s-8.36-1.69-10.91-5.04c-2.55-3.35-3.82-8.13-3.82-14.32s1.27-10.95,3.82-14.29c2.55-3.34,6.19-5.01,10.91-5.01s8.35,1.67,10.89,5.01c2.53,3.34,3.8,8.11,3.8,14.29s-1.27,10.97-3.8,14.32Z"/>
+                  <path fill="#0a0080" d="m436.75,385.57c-5.29-2.68-11.34-4.03-18.15-4.03-10.47,0-17.86,2.73-22.17,8.18-2.71,3.49-4.22,7.95-4.58,13.37h15.65c.38-2.4,1.15-4.29,2.31-5.69,1.61-1.89,4.36-2.84,8.23-2.84,3.46,0,6.08.48,7.88,1.45,1.78.96,2.68,2.72,2.68,5.26,0,2.09-1.16,3.61-3.49,4.61-1.3.57-3.46,1.04-6.48,1.42l-5.55.68c-6.3.8-11.08,2.13-14.32,3.99-5.92,3.41-8.88,8.93-8.88,16.55,0,5.87,1.83,10.41,5.52,13.61,3.67,3.21,8.34,4.55,13.98,4.81,35.38,1.58,34.98-18.64,35.3-22.84v-23.27c0-7.47-2.65-12.55-7.93-15.25Zm-8.22,35.32c-.11,5.42-1.66,9.15-4.64,11.2-2.99,2.05-6.24,3.07-9.78,3.07-2.24,0-4.14-.63-5.7-1.85-1.56-1.23-2.34-3.24-2.34-6.01,0-3.1,1.28-5.39,3.83-6.88,1.51-.87,3.99-1.61,7.45-2.2l3.69-.69c1.84-.35,3.28-.73,4.34-1.13,1.07-.38,2.1-.9,3.13-1.56v6.03Z"/>
+                  <path fill="#0a0080" d="m356.09,395.4c4.05,0,7.01,1.25,8.94,3.75,1.31,1.84,2.13,3.93,2.45,6.24h17.45c-.95-8.81-4.03-14.95-9.24-18.43-5.22-3.47-11.9-5.21-20.07-5.21-9.61,0-17.15,2.95-22.61,8.84-5.46,5.9-8.2,14.15-8.2,24.75,0,9.38,2.47,17.03,7.42,22.93,4.95,5.89,12.66,8.84,23.14,8.84s18.42-3.53,23.76-10.61c3.35-4.38,5.23-9.03,5.62-13.94h-17.39c-.36,3.25-1.37,5.9-3.06,7.94-1.67,2.03-4.5,3.06-8.5,3.06-5.63,0-9.47-2.57-11.5-7.72-1.12-2.75-1.69-6.38-1.69-10.91s.57-8.54,1.69-11.43c2.12-5.39,6.05-8.1,11.79-8.1Z"/>
+                  <path fill="#0a0080" d="m320.13,381.75c-35.85,0-33.72,31.73-33.72,31.73v32.23h16.27v-30.23c0-4.96.63-8.62,1.86-11.01,2.23-4.23,6.6-6.35,13.1-6.35.49,0,1.13.03,1.92.07.79.04,1.69.11,2.73.23v-16.55c-.72-.05-1.19-.07-1.39-.1-.21-.02-.46-.03-.77-.03Z"/>
+                  <path fill="#0a0080" d="m273.37,393.77c-2.81-4.16-6.38-7.21-10.68-9.15-4.31-1.92-9.15-2.88-14.52-2.88-9.06,0-16.42,2.85-22.1,8.56-5.67,5.72-8.52,13.92-8.52,24.63,0,11.43,3.15,19.67,9.44,24.74,6.28,5.06,13.54,7.61,21.76,7.61,9.96,0,17.71-3.01,23.24-9.02,2.99-3.16,4.86-6.29,5.65-9.38h-17.26c-.68.98-1.41,1.81-2.22,2.46-2.3,1.89-5.42,2.47-9.09,2.47-3.47,0-6.2-.52-8.66-2.07-4.06-2.5-6.35-6.72-6.59-12.91h45.01c.06-5.34-.11-9.43-.54-12.27-.74-4.84-2.4-9.1-4.92-12.77Zm-39.15,14.38c.58-4.02,2.03-7.2,4.3-9.56,2.29-2.35,5.5-3.53,9.65-3.53,3.81,0,7.01,1.11,9.59,3.34,2.57,2.22,4,5.48,4.3,9.75h-27.83Z"/>
+                  <path fill="#0a0080" d="m185.23,381.53c-7.55,0-14.08,3.31-18.47,8.61-4.17-5.3-10.59-8.61-18.48-8.61-15.89,0-26.13,11.67-26.13,27.12v37.06h14.87v-37.41c0-6.83,4.62-11.55,11.27-11.55,9.8,0,10.81,8.13,10.81,11.55v37.41h14.87v-37.41c0-6.83,4.73-11.55,11.26-11.55,9.8,0,10.93,8.13,10.93,11.55v37.41h14.85v-37.06c0-15.93-9.56-27.12-25.79-27.12Z"/>
+                  <path fill="#0a0080" d="m493.48,373.62l-.02,17.43c-1.81-2.92-4.17-5.2-7.08-6.83-2.9-1.64-6.23-2.47-9.98-2.47-8.13,0-14.6,3.03-19.46,9.06-4.86,6.05-7.29,14.77-7.29,25.31,0,9.15,2.47,16.65,7.4,22.49,4.93,5.83,14.6,8.39,23.19,8.39,29.95,0,29.6-25.68,29.6-25.68v-59.11s-16.37-1.75-16.37,11.41Zm-3.13,55.04c-2.37,3.4-5.86,5.1-10.43,5.1s-7.98-1.72-10.23-5.13c-2.25-3.43-3.37-8.41-3.37-14.11,0-5.3,1.1-9.72,3.31-13.29,2.21-3.57,5.67-5.36,10.4-5.36,3.1,0,5.82.98,8.17,2.94,3.81,3.25,5.73,9.09,5.73,16.64,0,5.4-1.2,9.81-3.58,13.21Z"/>
+                  <path fill="#0a0080" d="m257.85,474.48c-13.4-.63-20.16,2.56-24.57,5.93-6.09,4.65-9.8,11.53-9.8,22.52v56.51h7.88c2.11,0,4.22-.73,5.77-2.16,1.74-1.6,2.61-3.56,2.61-5.86v-21.12c1.92,3.31,4.45,5.74,7.65,7.32,3.03,1.41,6.53,2.12,10.51,2.12,7.49,0,13.64-2.98,18.41-8.97,4.78-6.15,7.17-14.15,7.17-24.06s-2.26-16.97-7.68-23.57c-4.38-5.34-11.04-8.35-17.94-8.66Zm5.55,46.38c-2.39,3.31-5.66,4.96-9.8,4.96-4.46,0-7.89-1.64-10.28-4.96-2.39-2.99-3.59-7.45-3.59-13.45,0-6.43,1.11-11.16,3.34-14.15,2.4-3.29,5.75-4.96,10.05-4.96s7.89,1.66,10.28,4.96c2.4,3.31,3.59,8.02,3.59,14.15,0,5.68-1.19,10.14-3.59,13.45Z"/>
+                  <path fill="#0a0080" d="m397.57,480.31c-5.53-4.19-11.18-6.38-20.89-6.12-9.86.27-17.03,3.03-21.49,9.07-4.46,6.05-6.68,13.95-6.68,23.68,0,8.33,1.68,15.04,5.04,20.17,3.37,5.1,7.4,8.6,12.1,10.47,4.68,1.89,9.42,2.28,14.2,1.19,4.77-1.11,8.57-3.84,11.39-8.24v3.99c-.32,5.03-1.53,8.8-3.63,11.32-2.13,2.5-4.47,4.04-7.06,4.59-2.56.54-5.16.24-7.73-.95-2.59-1.17-4.5-2.87-5.75-5.06h-17.14c4.44,13.34,12.41,19.23,26.77,20.27,23.16,1.67,30.54-17.94,30.52-28.52v-33.25c0-10.99-3.58-18.03-9.63-22.63Zm-6.81,32.66c-.63,3.68-1.64,6.4-3.06,8.12-2.97,4.08-7.6,5.53-13.84,4.37-6.27-1.19-9.4-7.2-9.4-18.03,0-5.03.93-9.51,2.82-13.45,1.88-3.91,5.47-5.89,10.79-5.89,3.91,0,6.89,1.42,8.92,4.24,2.04,2.83,3.34,6.05,3.88,9.67.55,3.61.5,7.27-.12,10.96Z"/>
+                  <path fill="#0a0080" d="m334.59,478.67c-5.29-2.67-11.34-4.03-18.15-4.03-10.47,0-17.85,2.73-22.15,8.19-2.7,3.48-4.22,7.94-4.58,13.36h15.65c.38-2.39,1.15-4.29,2.3-5.68,1.61-1.89,4.36-2.85,8.23-2.85,3.47,0,6.09.48,7.88,1.45,1.78.96,2.67,2.72,2.67,5.26,0,2.08-1.16,3.62-3.49,4.6-1.3.57-3.46,1.04-6.48,1.42l-5.54.67c-6.3.8-11.09,2.13-14.31,3.99-5.93,3.41-8.88,8.92-8.88,16.54,0,5.87,1.83,10.41,5.52,13.61,3.67,3.21,8.34,4.55,13.99,4.81,35.36,1.58,34.96-18.64,35.28-22.84v-23.27c0-7.46-2.63-12.54-7.92-15.24Zm-8.22,35.31c-.1,5.43-1.66,9.15-4.63,11.2-2.98,2.05-6.24,3.07-9.78,3.07-2.24,0-4.13-.63-5.7-1.85s-2.34-3.23-2.34-6c0-3.1,1.28-5.39,3.83-6.87,1.52-.87,3.99-1.61,7.45-2.2l3.7-.68c1.84-.35,3.29-.72,4.33-1.12,1.07-.39,2.11-.91,3.14-1.56v6.03Z"/>
+                  <path fill="#0a0080" d="m468.71,483.8c-5.22-6.54-13.14-9.81-23.76-9.81s-18.52,3.26-23.73,9.81c-5.22,6.53-7.83,14.24-7.83,23.15s2.61,16.8,7.83,23.25c5.21,6.42,13.13,9.64,23.73,9.64s18.53-3.22,23.76-9.64c5.21-6.45,7.81-14.19,7.81-23.25s-2.6-16.62-7.81-23.15Zm-12.93,37.46c-2.53,3.36-6.15,5.05-10.87,5.05s-8.36-1.69-10.91-5.05c-2.56-3.35-3.83-8.12-3.83-14.31s1.27-10.95,3.83-14.29c2.54-3.34,6.18-5.01,10.91-5.01s8.35,1.67,10.87,5.01c2.53,3.34,3.79,8.1,3.79,14.29s-1.26,10.96-3.79,14.31Z"/>
+                </svg>
+              </button>
+
+              <!-- PayPal — nuevo SVG viewBox 0 0 88.34 33 | dark=colores propios | light=--color-text -->
+              <button type="button" class="co-pay-chip co-pay-chip--pp" data-method="paypal" aria-pressed="false" aria-label="Pagar con PayPal">
+                <svg class="pp-svg" width="46" height="17" viewBox="0 0 88.34 33" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block">
+                  <path fill="#253b80" d="M10.76,6.75H3.92c-.47,0-.87.34-.94.8L.21,25.09c-.06.35.21.66.56.66h3.26c.47,0,.87-.34.94-.8l.75-4.73c.07-.46.47-.8.94-.8h2.17c4.51,0,7.1-2.18,7.78-6.5.31-1.89.01-3.38-.87-4.41-.97-1.14-2.7-1.75-4.98-1.75ZM11.55,13.15c-.37,2.45-2.25,2.45-4.06,2.45h-1.03l.72-4.58c.04-.28.28-.48.56-.48h.47c1.24,0,2.4,0,3,.7.36.42.47,1.04.33,1.91Z"/>
+                  <path fill="#253b80" d="M31.2,13.07h-3.28c-.28,0-.52.2-.56.48l-.15.92-.23-.33c-.71-1.03-2.29-1.37-3.87-1.37-3.62,0-6.71,2.74-7.31,6.59-.31,1.92.13,3.75,1.22,5.03,1,1.18,2.43,1.67,4.12,1.67,2.92,0,4.53-1.88,4.53-1.88l-.15.91c-.06.35.21.66.56.66h2.95c.47,0,.86-.34.94-.8l1.77-11.21c.06-.35-.21-.66-.56-.66ZM26.64,19.45c-.32,1.87-1.8,3.13-3.69,3.13-.95,0-1.71-.31-2.2-.88-.48-.57-.67-1.39-.51-2.3.29-1.85,1.81-3.15,3.67-3.15.93,0,1.69.31,2.18.89.5.59.7,1.41.55,2.32Z"/>
+                  <path fill="#253b80" d="M48.64,13.07h-3.29c-.31,0-.61.16-.79.42l-4.54,6.69-1.92-6.43c-.12-.4-.49-.68-.91-.68h-3.23c-.39,0-.67.38-.54.75l3.62,10.64-3.41,4.81c-.27.38,0,.9.46.9h3.29c.31,0,.6-.15.78-.41l10.95-15.8c.26-.38,0-.9-.47-.9Z"/>
+                  <path fill="#179bd7" d="M59.54,6.75h-6.84c-.47,0-.86.34-.94.8l-2.77,17.54c-.06.35.21.66.56.66h3.51c.33,0,.61-.24.66-.56l.79-4.97c.07-.46.47-.8.94-.8h2.16c4.51,0,7.11-2.18,7.78-6.5.31-1.89.01-3.38-.87-4.41-.97-1.14-2.69-1.75-4.98-1.75ZM60.33,13.15c-.37,2.45-2.25,2.45-4.06,2.45h-1.03l.72-4.58c.04-.28.28-.48.56-.48h.47c1.23,0,2.4,0,3,.7.36.42.47,1.04.33,1.91Z"/>
+                  <path fill="#179bd7" d="M79.98,13.07h-3.27c-.28,0-.52.2-.56.48l-.14.92-.23-.33c-.71-1.03-2.29-1.37-3.87-1.37-3.62,0-6.71,2.74-7.31,6.59-.31,1.92.13,3.75,1.22,5.03,1,1.18,2.43,1.67,4.12,1.67,2.92,0,4.53-1.88,4.53-1.88l-.15.91c-.06.35.21.66.56.66h2.95c.47,0,.86-.34.94-.8l1.77-11.21c.05-.35-.21-.66-.57-.66ZM75.42,19.45c-.31,1.87-1.8,3.13-3.69,3.13-.95,0-1.71-.31-2.2-.88-.48-.57-.67-1.39-.51-2.3.3-1.85,1.81-3.15,3.67-3.15.93,0,1.69.31,2.18.89.5.59.7,1.41.55,2.32Z"/>
+                  <path fill="#179bd7" d="M83.84,7.23l-2.81,17.86c-.06.35.21.66.56.66h2.82c.47,0,.87-.34.94-.8l2.77-17.54c.06-.35-.21-.66-.56-.66h-3.16c-.28,0-.52.21-.56.48Z"/>
+                </svg>
+              </button>
+
+              <!-- Google Pay — viewBox 0 0 50 21, escalar a 46×19 -->
+              <button type="button" class="co-pay-chip co-pay-chip--gpay" data-method="googlepay" aria-pressed="false" aria-label="Pagar con Google Pay">
+                <svg class="gpay-svg" width="46" height="19" viewBox="0 0 50 21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M44.9941 13.226H45.0293L47.9482 5.8998H50L43.6934 20.5883H41.7471L44.0918 15.4496L39.9531 5.8998H42.0049L44.9941 13.226ZM35.123 5.56679C36.5181 5.56679 37.6208 5.94738 38.4297 6.69667C39.2384 7.44594 39.6367 8.49287 39.6367 9.81288V16.1039H37.8311V14.6889H37.749C36.9636 15.8543 35.9321 16.4369 34.6309 16.4369C33.529 16.4369 32.5911 16.1039 31.8525 15.4379C31.1259 14.8195 30.7159 13.904 30.7393 12.9408C30.7393 11.8824 31.1375 11.0497 31.9229 10.4193C32.7082 9.78903 33.7633 9.47993 35.0762 9.47987C36.2014 9.47987 37.116 9.69376 37.8428 10.098V9.65761C37.8427 9.00361 37.5616 8.38551 37.0693 7.95741C36.5652 7.50546 35.9202 7.25526 35.252 7.25526C34.1971 7.25538 33.3644 7.70792 32.7549 8.61171L31.0908 7.55312C31.9817 6.23302 33.3296 5.56688 35.123 5.56679ZM26.1787 1.18984C27.386 1.16607 28.5583 1.62959 29.4141 2.48573C31.1256 4.10325 31.2311 6.82723 29.625 8.57558L29.4141 8.78944C28.5348 9.63387 27.4565 10.0619 26.1787 10.0619H23.0605V16.1039H21.1729V1.18984H26.1787ZM35.3701 11.0258C34.6081 11.0258 33.9631 11.2157 33.4473 11.5844C32.9432 11.953 32.6856 12.4171 32.6855 12.976C32.6855 13.4755 32.9197 13.9395 33.3066 14.225C33.7287 14.558 34.2448 14.7369 34.7725 14.725C35.5697 14.7249 36.3318 14.4033 36.8945 13.8324C37.5159 13.2378 37.832 12.5357 37.832 11.7269C37.2458 11.2515 36.4251 11.0139 35.3701 11.0258ZM23.0605 8.23085H26.2266C26.9299 8.25454 27.6102 7.96875 28.0908 7.45741C29.0753 6.4228 29.0518 4.75819 28.0322 3.75917C27.5516 3.28351 26.9065 3.02097 26.2266 3.02089H23.0605V8.23085Z" fill="currentColor"/>
+                  <path d="M16.544 8.75415C16.544 8.17137 16.4971 7.58859 16.4034 7.0177H8.44336V10.3122H13.0037C12.8161 11.3707 12.2065 12.3222 11.3155 12.9169V15.0577H14.0353C15.6296 13.571 16.544 11.3707 16.544 8.75415Z" fill="#4285F4"/>
+                  <path d="M8.44373 17.1272C10.718 17.1272 12.6406 16.366 14.0357 15.0577L11.3159 12.9169C10.5539 13.4402 9.58087 13.7375 8.44373 13.7375C6.23978 13.7375 4.3758 12.227 3.70759 10.2051H0.905762V12.4173C2.33598 15.3075 5.25504 17.1272 8.44373 17.1272Z" fill="#34A853"/>
+                  <path d="M3.70803 10.2052C3.35628 9.14668 3.35628 7.99301 3.70803 6.92259V4.72229H0.905755C-0.301918 7.13668 -0.301918 9.99112 0.905755 12.4055L3.70803 10.2052Z" fill="#FBBC04"/>
+                  <path d="M8.44373 3.39017C9.65121 3.36638 10.8118 3.83023 11.6793 4.67467L14.0943 2.22461C12.5585 0.773597 10.5422 -0.0232694 8.44373 0.000517618C5.25504 0.000517618 2.33598 1.83212 0.905762 4.72225L3.70759 6.93444C4.3758 4.90065 6.23978 3.39017 8.44373 3.39017Z" fill="#EA4335"/>
+                </svg>
+              </button>
+
+              <!-- Apple Pay — fill="currentColor" hereda --color-text en light mode -->
+              <button type="button" class="co-pay-chip co-pay-chip--apple" data-method="applepay" aria-pressed="false" aria-label="Pagar con Apple Pay">
+                <svg width="46" height="18" viewBox="0 0 51 21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.69242 3.86592C7.6325 3.94522 8.57258 3.39011 9.16013 2.68632C9.73789 1.9627 10.1198 0.99126 10.0219 0C9.18951 0.0396504 8.1613 0.555106 7.57375 1.27873C7.03516 1.90322 6.57491 2.91431 6.69242 3.86592ZM17.8755 16.6333V1.17959H23.6041C26.5615 1.17959 28.6277 3.24141 28.6277 6.25484C28.6277 9.26827 26.5223 11.3499 23.5258 11.3499H20.2453V16.6333H17.8755ZM10.012 4.05425C9.18381 4.006 8.42812 4.30637 7.81772 4.54899C7.42492 4.70513 7.09229 4.83734 6.83923 4.83734C6.55525 4.83734 6.2089 4.69806 5.82002 4.54168C5.31042 4.33675 4.72784 4.10248 4.11691 4.11372C2.71658 4.13355 1.41417 4.93647 0.699318 6.21519C-0.76956 8.77264 0.317409 12.5593 1.73732 14.6409C2.43259 15.6718 3.26496 16.8018 4.36172 16.7622C4.84423 16.7438 5.19132 16.5947 5.55052 16.4404C5.96407 16.2628 6.39367 16.0782 7.06446 16.0782C7.71199 16.0782 8.1228 16.2579 8.51716 16.4305C8.89213 16.5945 9.25221 16.752 9.78678 16.7424C10.9227 16.7225 11.6376 15.7115 12.3328 14.6806C13.0831 13.5741 13.4129 12.4943 13.4629 12.3304L13.4688 12.3114C13.1911 12.1821 11.274 11.2937 11.2557 8.91142C11.2372 6.91183 12.7762 5.89871 13.0185 5.73923C12.0684 4.2525 10.5408 4.0939 10.012 4.05425ZM32.9561 16.7523C34.4445 16.7523 35.8253 15.989 36.452 14.7797H36.501V16.6333H38.6945V8.94116C38.6945 6.71083 36.9318 5.2735 34.2193 5.2735C31.7026 5.2735 29.842 6.73065 29.7735 8.733H31.9083C32.0845 7.78139 32.9561 7.15689 34.1508 7.15689C35.6 7.15689 36.4128 7.84086 36.4128 9.09976V9.95225L33.4555 10.1307C30.7038 10.2992 29.2153 11.4391 29.2153 13.4217C29.2153 15.424 30.7527 16.7523 32.9561 16.7523ZM33.5924 14.9185C32.3292 14.9185 31.5262 14.3039 31.5262 13.3622C31.5262 12.3908 32.2998 11.8257 33.7785 11.7365L36.4127 11.568V12.4403C36.4127 13.8876 35.1984 14.9185 33.5924 14.9185ZM45.9702 17.238C45.0204 19.9442 43.9334 20.8363 41.6224 20.8363C41.4461 20.8363 40.8585 20.8165 40.7214 20.7768V18.9232C40.8683 18.943 41.2307 18.9628 41.4167 18.9628C42.4645 18.9628 43.0521 18.5167 43.4144 17.357L43.6298 16.673L39.6149 5.4222H42.0924L44.8833 14.5517H44.9322L47.7231 5.4222H50.1321L45.9702 17.238ZM20.2451 3.20176H22.9772C25.0336 3.20176 26.2087 4.31198 26.2087 6.26476C26.2087 8.21754 25.0336 9.33766 22.9674 9.33766H20.2451V3.20176Z" fill="currentColor"/>
+                </svg>
+              </button>
+                          </div><!-- /co-pay-methods -->
+
+            <!-- ── Panel: Tarjeta ── -->
+            <div class="co-pay-panel" id="panel-card">
+              <div class="co-form-group">
+                <label class="co-input-label" for="cardName">Nombre del titular</label>
+                <input type="text" id="cardName" class="co-input" placeholder="Nombre del titular" autocomplete="cc-name" required />
+                <span class="co-input-error" id="cardNameError"></span>
+              </div>
+              <div class="co-form-group">
+                <label class="co-input-label" for="cardNumber">Número de Tarjeta</label>
+                <div class="co-input-icon-wrap">
+                  <input type="text" id="cardNumber" class="co-input co-input--card" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" required />
+                  <span class="co-card-brand" id="cardBrand" aria-hidden="true"></span>
+                </div>
+                <span class="co-input-error" id="cardNumberError"></span>
+              </div>
+              <div class="co-form-row">
+                <div class="co-form-group">
+                  <label class="co-input-label" for="cardExpiry">Fecha de expiración</label>
+                  <input type="text" id="cardExpiry" class="co-input" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp" required />
+                  <span class="co-input-error" id="cardExpiryError"></span>
+                </div>
+                <div class="co-form-group">
+                  <label class="co-input-label" for="cardCvv">CVV</label>
+                  <input type="text" id="cardCvv" class="co-input" placeholder="•••" maxlength="4" autocomplete="cc-csc" required />
+                  <span class="co-input-error" id="cardCvvError"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── Panel: MercadoPago ── -->
+            <div class="co-pay-panel co-pay-panel--hidden" id="panel-mercadopago">
+              <div class="co-pay-redirect-notice">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                <p>Al hacer clic en "Realizar pedido" serás redirigido a Mercado Pago para completar tu pago de forma segura. Aceptan Visa, Mastercard, transferencia SPEI y más.</p>
+              </div>
+            </div>
+
+            <!-- ── Panel: PayPal ── -->
+            <div class="co-pay-panel co-pay-panel--hidden" id="panel-paypal">
+              <div class="co-pay-redirect-notice">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                <p>Al hacer clic en "Realizar pedido" serás redirigido a PayPal para completar tu pago.</p>
+              </div>
+            </div>
+
+            <!-- ── Panel: Google Pay ── -->
+            <div class="co-pay-panel co-pay-panel--hidden" id="panel-googlepay">
+              <div class="co-pay-redirect-notice">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                <p>Al hacer clic en "Realizar pedido" se abrirá Google Pay para completar tu pago.</p>
+              </div>
+            </div>
+
+            <!-- ── Panel: Apple Pay ── -->
+            <div class="co-pay-panel co-pay-panel--hidden" id="panel-applepay">
+              <div class="co-pay-redirect-notice">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                <p>Al hacer clic en "Realizar pedido" se abrirá Apple Pay para completar tu pago.</p>
+              </div>
+            </div>
+
+            <!-- Checkbox factura -->
+            <div class="co-invoice-section">
+              <label class="co-checkbox">
+                <input type="checkbox" id="needsInvoice" class="co-checkbox__input" />
+                <span class="co-checkbox__box" aria-hidden="true"></span>
+                <span class="co-checkbox__label">Necesita una factura</span>
+              </label>
+              <p class="co-invoice-note">
+                Al no marcar esta opción, acepto que no estoy solicitando la emisión de una factura inmediata. Solo se podrá facturar posteriormente siempre y cuando esté dentro del rango de días permitido por el SAT posterior a la compra.
+              </p>
+            </div>
+
+            <div class="co-step-divider"></div>
+
+            <!-- Dirección de facturación -->
+            <h3 class="co-section-label">Dirección de Facturación</h3>
+
+            <label class="co-checkbox" id="sameAddressLabel">
+              <input type="checkbox" id="sameAsBilling" class="co-checkbox__input" checked />
+              <span class="co-checkbox__box" aria-hidden="true"></span>
+              <span class="co-checkbox__label">Mi dirección de facturación es la misma que mi dirección de envío</span>
+            </label>
+
+            <!-- Resumen de dirección de facturación -->
+            <div class="co-billing-address-card" id="billingAddressCard">
+              <!-- llenado por JS con la dirección de envío -->
+            </div>
+
+            <!-- Nota legal -->
+            <p class="co-legal-note">
+              Al hacer clic en "Realizar Pedido", aceptas los
+              <a href="terms-conditions.html" class="co-legal-note__link">Términos y Condiciones</a>
+              de Glitched Box y que Glitched Box utilizará tu información de acuerdo con su
+              <a href="privacy-policy.html" class="co-legal-note__link">Política de Privacidad</a>.
+            </p>
+
+            <button type="button" class="co-btn co-btn--pay" id="placeOrder">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+              </svg>
+              Realizar pedido
+            </button>
+
+          </div>
+        </section>
+
+      </div><!-- /co-form-col -->
+
+      <!-- ── COLUMNA DERECHA: Resumen sticky ── -->
+      <aside class="co-summary-col" aria-label="Resumen del pedido">
+        <div class="co-summary__edit-cart-row">
+          <a href="cart.html" class="co-btn-edit-cart">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M6 16C4.9 16 4.01 16.9 4.01 18C4.01 19.1 4.9 20 6 20C7.1 20 8 19.1 8 18C8 16.9 7.1 16 6 16ZM0 0V2H2L5.6 9.59L4.24 12.04C4.09 12.32 4 12.65 4 13C4 14.1 4.9 15 6 15H18V13H6.42C6.28 13 6.17 12.89 6.17 12.75L6.2 12.63L7.1 11H14.55C15.3 11 15.96 10.58 16.3 9.97L19.88 3.48C19.96 3.34 20 3.17 20 3C20 2.45 19.55 2 19 2H4.21L3.27 0H0ZM16 16C14.9 16 14.01 16.9 14.01 18C14.01 19.1 14.9 20 16 20C17.1 20 18 19.1 18 18C18 16.9 17.1 16 16 16Z"/>
+            </svg>
+            Editar carrito
+          </a>
+        </div>
+        <div class="co-summary">
+          <h2 class="co-summary__title">Resumen del pedido</h2>
+
+          <!-- Items -->
+          <div class="co-summary__items">
+            <div class="co-summary__item">
+              <div class="co-summary__item-img">
+                <img
+                  src="https://cdn.prod.website-files.com/697ede50720ea849f52717f1/697ee38a6c744cda21fa8519_reaper_plasma_card_300x300.webp"
+                  alt="Reaper Plasma"
+                  loading="lazy"
+                  width="64" height="64"
+                />
+                <span class="co-summary__item-qty">1</span>
+              </div>
+              <div class="co-summary__item-info">
+                <p class="co-summary__item-name">Reaper</p>
+                <p class="co-summary__item-variant">Versión: Plasma · 4.3 in</p>
+              </div>
+              <p class="co-summary__item-price">$1,600.00 MXN</p>
+            </div>
+
+            <div class="co-summary__item">
+              <div class="co-summary__item-img">
+                <img
+                  src="https://cdn.prod.website-files.com/697ede50720ea849f52717f1/697ee38bbaaec7f1666d3cb9_reaper_espiritu_card_300x300.webp"
+                  alt="Reaper Espíritu"
+                  loading="lazy"
+                  width="64" height="64"
+                />
+                <span class="co-summary__item-qty">1</span>
+              </div>
+              <div class="co-summary__item-info">
+                <p class="co-summary__item-name">Reaper</p>
+                <p class="co-summary__item-variant">Versión: Espíritu · 4.3 in</p>
+              </div>
+              <p class="co-summary__item-price">$1,600.00 MXN</p>
+            </div>
+          </div>
+
+          <!-- Código promo -->
+          <div class="co-summary__promo">
+            <button class="co-summary__promo-toggle" id="promoToggle" type="button" aria-expanded="false">
+              <span>¿Tienes un código promocional?</span>
+              <span class="co-summary__promo-toggle-icon">--</span>
+            </button>
+            <div class="co-summary__promo-form" id="promoForm" hidden>
+              <input type="text" class="co-input co-input--sm" id="promoInput" placeholder="Ingresa el código promocional" aria-label="Código promocional" />
+              <button type="button" class="co-btn co-btn--promo" id="applyPromo">Aplicar</button>
+            </div>
+            <p class="co-summary__promo-feedback" id="promoFeedback" aria-live="polite"></p>
+          </div>
+
+          <!-- Totales -->
+          <div class="co-summary__divider"></div>
+
+          <div class="co-summary__totals">
+            <div class="co-summary__row">
+              <span>Subtotal</span>
+              <span id="coSubtotal">$3,200.00 MXN</span>
+            </div>
+            <div class="co-summary__row">
+              <span>Enviar a domicilio</span>
+              <span class="co-summary__free" id="coShipping">Gratis</span>
+            </div>
+            <div class="co-summary__row co-summary__row--total">
+              <span>Total del pedido</span>
+              <span id="coTotal">$3,200.00 MXN</span>
+            </div>
+          </div>
+
+          <p class="co-summary__note">
+            El total del pedido incluye impuestos. Tiempo de entrega de 3 a 7 días hábiles.
+          </p>
+
+          <!-- Acepta -->
+          <div class="co-summary__accepts">
+            <p class="co-summary__accepts-label">Aceptamos</p>
+            <div class="co-summary__accepts-logos">
+              <span class="co-payment-chip" aria-label="MercadoPago">
+                <svg viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" aria-hidden="true">
+                  <rect width="120" height="32" rx="5" fill="#009EE3"/>
+                  <circle cx="16" cy="16" r="8" fill="#fff"/>
+                  <text x="30" y="21" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">MercadoPago</text>
+                </svg>
+              </span>
+              <span class="co-payment-chip" aria-label="Visa">
+                <svg viewBox="0 0 60 20" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" aria-hidden="true">
+                  <rect width="60" height="20" rx="3" fill="#1A1F71"/>
+                  <text x="8" y="15" font-family="Inter,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#fff" letter-spacing="1">VISA</text>
+                </svg>
+              </span>
+              <span class="co-payment-chip" aria-label="Mastercard">
+                <svg viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" aria-hidden="true">
+                  <rect width="44" height="28" rx="4" fill="#252525"/>
+                  <circle cx="16" cy="14" r="9" fill="#EB001B"/>
+                  <circle cx="28" cy="14" r="9" fill="#F79E1B"/>
+                  <path d="M22 7.5a9 9 0 0 1 0 13A9 9 0 0 1 22 7.5z" fill="#FF5F00"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+    </div><!-- /co-layout -->
+  </main>
+
+  <script src="gb-core.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

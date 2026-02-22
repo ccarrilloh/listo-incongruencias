@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Envíos y Devoluciones - Glitched Box</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+  <link rel="stylesheet" href="gb-core.css" />
+  <link rel="stylesheet" href="legal-template.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="layout__container">
+    <div class="header-content">
+
+      <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Abrir menú de navegación" type="button">
+        <span class="hamburger-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <div class="logo">
+        <a aria-label="Glitched Box (inicio)" href="index.html">
+          <img
+            alt="Glitched Box"
+            class="header-logo-img"
+            data-logo-dark="images/logo_glitchedbox_horizontal.svg"
+            data-logo-light="images/logo_glitchedbox_horizontal_black.svg"
+            decoding="async"
+            id="headerLogo"
+            loading="eager"
+            src="images/logo_glitchedbox_horizontal.svg"
+          />
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a aria-label="Tienda" class="icon-button" href="all-products.html">
+          <span aria-hidden="true" class="icon-wrap icon-wrap--24">
+            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="100 -860 760 760" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M200-800h560q17 0 28.5 11.5T800-760q0 17-11.5 28.5T760-720H200q-17 0-28.5-11.5T160-760q0-17 11.5-28.5T200-800Zm0 640q-17 0-28.5-11.5T160-200v-200h-7q-19 0-31-14.5t-8-33.5l40-200q3-14 14-23t25-9h574q14 0 25 9t14 23l40 200q4 19-8 33.5T807-400h-7v200q0 17-11.5 28.5T760-160q-17 0-28.5-11.5T720-200v-200H560v200q0 17-11.5 28.5T520-160H200Zm40-80h240v-160H240v160Z" fill="currentColor"/></svg>
+          </span>
+          <span>Tienda</span>
+        </a>
+        <a aria-label="Colecciones" class="icon-button" href="colecciones.html">
+          <span aria-hidden="true" class="icon-wrap icon-wrap--24">
+            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H9V9H1V1ZM11 1H19V9H11V1ZM1 11H9V19H1V11ZM11 11H19V19H11V11Z" fill="currentColor"/></svg>
+          </span>
+          <span>Colecciones</span>
+        </a>
+      </nav>
+
+      <div class="header-search">
+        <div class="search-container">
+          <span aria-hidden="true" class="icon-wrap icon-wrap--24 search-icon">
+            <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+          </span>
+          <input aria-label="Buscar productos" class="search-input" placeholder="Buscar productos..." type="text" />
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button aria-label="Abrir búsqueda" class="icon-button search-toggle" id="searchToggle" type="button">
+          <span aria-hidden="true" class="icon-wrap icon-wrap--24">
+            <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+          </span>
+          <span>Buscar</span>
+        </button>
+
+        <a href="login.html" aria-label="Iniciar sesión" class="icon-button">
+            <span aria-hidden="true" class="icon-wrap icon-wrap--24">
+              <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 10C12.7614 10 15 7.76142 15 5C15 2.23858 12.7614 0 10 0C7.23858 0 5 2.23858 5 5C5 7.76142 7.23858 10 10 10ZM10 12.5C6.66667 12.5 0 14.175 0 17.5V20H20V17.5C20 14.175 13.3333 12.5 10 12.5Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>Iniciar sesión</span>
+          </a>
+
+        <a aria-label="Favoritos" class="icon-button" href="favorites.html">
+          <span aria-hidden="true" class="icon-wrap icon-wrap--24">
+            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 18.35L8.55 17.03C3.4 12.36 0 9.27 0 5.5C0 2.41 2.42 0 5.5 0C7.24 0 8.91 0.81 10 2.08C11.09 0.81 12.76 0 14.5 0C17.58 0 20 2.41 20 5.5C20 9.27 16.6 12.36 11.45 17.03L10 18.35Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span>Favoritos</span>
+        </a>
+
+        <a aria-label="Carrito" class="icon-button cart-button" href="cart.html">
+            <span aria-hidden="true" class="icon-wrap icon-wrap--24">
+              <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 16C4.9 16 4.01 16.9 4.01 18C4.01 19.1 4.9 20 6 20C7.1 20 8 19.1 8 18C8 16.9 7.1 16 6 16ZM0 0V2H2L5.6 9.59L4.24 12.04C4.09 12.32 4 12.65 4 13C4 14.1 4.9 15 6 15H18V13H6.42C6.28 13 6.17 12.89 6.17 12.75L6.2 12.63L7.1 11H14.55C15.3 11 15.96 10.58 16.3 9.97L19.88 3.48C19.96 3.34 20 3.17 20 3C20 2.45 19.55 2 19 2H4.21L3.27 0H0ZM16 16C14.9 16 14.01 16.9 14.01 18C14.01 19.1 14.9 20 16 20C17.1 20 18 19.1 18 18C18 16.9 17.1 16 16 16Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span>Carrito</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__backdrop" data-menu-close=""></div>
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__header">
+      <span class="mobile-menu__title">Menú</span>
+      <button class="mobile-menu__close" data-menu-close="" aria-label="Cerrar menú" type="button">
+        <span aria-hidden="true" class="icon-wrap icon-wrap--24">
+          <svg aria-hidden="true" fill="none" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4L16 16" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+            <path d="M16 4L4 16" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+        </span>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
+      <a href="all-products.html" class="mobile-menu__link"><span aria-hidden="true" class="icon-wrap icon-wrap--24"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="100 -860 760 760" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M200-800h560q17 0 28.5 11.5T800-760q0 17-11.5 28.5T760-720H200q-17 0-28.5-11.5T160-760q0-17 11.5-28.5T200-800Zm0 640q-17 0-28.5-11.5T160-200v-200h-7q-19 0-31-14.5t-8-33.5l40-200q3-14 14-23t25-9h574q14 0 25 9t14 23l40 200q4 19-8 33.5T807-400h-7v200q0 17-11.5 28.5T760-160q-17 0-28.5-11.5T720-200v-200H560v200q0 17-11.5 28.5T520-160H200Zm40-80h240v-160H240v160Z" fill="currentColor"/></svg></span><span>Tienda</span></a>
+      <a href="colecciones.html" class="mobile-menu__link"><span aria-hidden="true" class="icon-wrap icon-wrap--24"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H9V9H1V1ZM11 1H19V9H11V1ZM1 11H9V19H1V11ZM11 11H19V19H11V11Z" fill="currentColor"/></svg></span><span>Colecciones</span></a>
+      <a href="favorites.html" class="mobile-menu__link"><span aria-hidden="true" class="icon-wrap icon-wrap--24"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M10 18.35L8.55 17.03C3.4 12.36 0 9.27 0 5.5C0 2.41 2.42 0 5.5 0C7.24 0 8.91 0.81 10 2.08C11.09 0.81 12.76 0 14.5 0C17.58 0 20 2.41 20 5.5C20 9.27 16.6 12.36 11.45 17.03L10 18.35Z" fill="currentColor"/></svg></span><span>Favoritos</span></a>
+      <a href="my-account.html" class="mobile-menu__link"><span aria-hidden="true" class="icon-wrap icon-wrap--24"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M10 10C12.7614 10 15 7.76142 15 5C15 2.23858 12.7614 0 10 0C7.23858 0 5 2.23858 5 5C5 7.76142 7.23858 10 10 10ZM10 12.5C6.66667 12.5 0 14.175 0 17.5V20H20V17.5C20 14.175 13.3333 12.5 10 12.5Z" fill="currentColor"/></svg></span><span>Mi cuenta</span></a>
+    </nav>
+  </div>
+</div>
+
+<!-- BREADCRUMBS -->
+<div class="breadcrumbs-bar">
+  <div class="layout__container breadcrumbs-bar__inner">
+    <nav aria-label="Breadcrumb" class="breadcrumbs">
+      <a class="breadcrumb-link" href="index.html">Inicio</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current" aria-current="page">Envíos y Devoluciones</span>
+    </nav>
+    <div style="display:flex;align-items:center;gap:var(--size-4);">
+      <div class="language-selector" id="languageSelector">
+        <button class="language-toggle" id="languageToggle" aria-label="Cambiar idioma" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M7 2a1 1 0 011 1v1h3a1 1 0 110 2H9.578a18.87 18.87 0 01-1.724 4.78c.29.354.596.696.914 1.026a1 1 0 11-1.44 1.389c-.188-.196-.373-.396-.554-.6a19.098 19.098 0 01-3.107 3.567 1 1 0 01-1.334-1.49 17.087 17.087 0 003.13-3.733 18.992 18.992 0 01-1.487-2.494 1 1 0 111.79-.89c.234.47.489.928.764 1.372.417-.934.752-1.913.997-2.927H3a1 1 0 110-2h3V3a1 1 0 011-1zm6 6a1 1 0 01.894.553l2.991 5.982a.869.869 0 01.02.037l.99 1.98a1 1 0 11-1.79.895L15.383 16h-4.764l-.724 1.447a1 1 0 11-1.788-.894l.99-1.98.019-.038 2.99-5.982A1 1 0 0113 8zm-1.382 6h2.764L13 11.236 11.618 14z" clip-rule="evenodd"/>
+          </svg>
+          <span id="currentLang">ES</span>
+          <svg class="language-toggle-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <div class="language-dropdown" role="menu">
+          <button class="language-option active" data-lang="es" role="menuitem">
+              <span class="fi fi-mx"></span> Español
+            </button>
+            <button class="language-option" data-lang="en" role="menuitem">
+              <span class="fi fi-us"></span> English
+            </button>
+        </div>
+      </div>
+      <label class="theme-switch" aria-label="Cambiar tema">
+        <input id="themeToggle" type="checkbox" class="theme-switch__checkbox" data-theme-toggle aria-label="Cambiar tema claro/oscuro">
+        <div class="theme-switch__container" aria-hidden="true">
+          <div class="theme-switch__clouds"></div>
+          <div class="theme-switch__stars-container"></div>
+          <div class="theme-switch__circle-container">
+            <div class="theme-switch__sun-moon-container">
+              <div class="theme-switch__moon">
+                <div class="theme-switch__spot"></div>
+                <div class="theme-switch__spot"></div>
+                <div class="theme-switch__spot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="legal-hero">
+  <div class="layout__container">
+    <h1 class="legal-hero__title">Envíos y Devoluciones</h1>
+    <p class="legal-hero__subtitle">Todo lo que necesitas saber sobre entregas, tiempos, cambios y cancelaciones.</p>
+  </div>
+</section>
+
+<!-- CONTENIDO -->
+<div class="legal-layout">
+  <main class="legal-content">
+    <p class="legal-meta">
+      <span class="legal-meta__dot"></span>
+      Última actualización: 19 de febrero de 2026
+    </p>
+
+    <p class="legal-intro">En <strong>Glitched Box</strong> queremos que tus art toys lleguen seguros y a tiempo. Aquí encontrarás todo lo relacionado con envíos, tiempos de entrega, devoluciones y cancelaciones.</p>
+
+    <!-- ── ENVÍOS ─────────────────────────────────────── -->
+    <h2 id="cobertura">Envíos</h2>
+
+    <h3 id="donde-enviamos">¿A dónde enviamos?</h3>
+    <p>Enviamos a toda la República Mexicana.</p>
+
+    <h3 id="costos">Costos de envío</h3>
+    <ul>
+      <li>El costo se calcula automáticamente al finalizar tu compra según destino, peso y paquetería.</li>
+      <li>Envío gratis en compras mayores a <strong>$2,500 MXN</strong>.</li>
+      <li>Si tu domicilio está en zona extendida, la paquetería puede cobrar un cargo adicional. En ese caso, te contactaremos para confirmarte el monto antes de enviar.</li>
+    </ul>
+
+    <h3 id="tiempos">Tiempos de entrega</h3>
+    <ul>
+      <li><strong>Procesamiento del pedido:</strong> 1 a 3 días hábiles (lunes a viernes).</li>
+      <li><strong>Entrega estimada:</strong> 3 a 7 días hábiles dependiendo de tu ubicación.</li>
+      <li>Si tu producto requiere fabricación o preparación adicional, puede tomar 3 a 4 días hábiles extra antes del envío.</li>
+    </ul>
+
+    <h3 id="seguimiento">Seguimiento de tu pedido</h3>
+    <p>Cuando tu pedido sea enviado, recibirás un correo con tu número de guía y enlace de seguimiento. Si no lo encuentras, revisa tu bandeja de spam o promociones.</p>
+
+    <!-- ── DEVOLUCIONES ───────────────────────────────── -->
+    <h2 id="devoluciones">Devoluciones y cambios</h2>
+    <p>Todas las ventas son finales. Por la naturaleza limitada y coleccionable de nuestros art toys, <strong>no aceptamos devoluciones ni cambios por cambio de opinión.</strong></p>
+
+    <h3 id="cuando-ayudamos">¿Cuándo sí te ayudamos?</h3>
+
+    <div class="legal-note">
+      <p>Si tu figura llega <strong>dañada</strong> o recibiste un <strong>producto diferente</strong> al que compraste, te apoyamos con un reemplazo o reenvío sin costo cuando proceda y según disponibilidad. Si no hay disponibilidad, podremos ofrecer una alternativa como cupón o reembolso, según corresponda.</p>
+    </div>
+
+    <p><strong>Plazo para reportar:</strong> dentro de las primeras <strong>48 horas</strong> después de la entrega.</p>
+    <p>Para levantar el reporte necesitas enviar:</p>
+    <ul>
+      <li>Fotos del empaque exterior e interior.</li>
+      <li>Fotos del daño o del producto incorrecto.</li>
+      <li>Tu número de pedido.</li>
+    </ul>
+    <p>Cada caso se evalúa individualmente.</p>
+
+    <!-- ── CANCELACIONES ──────────────────────────────── -->
+    <h2 id="cancelaciones">Cancelaciones</h2>
+    <p>Puedes solicitar la cancelación dentro de las primeras <strong>2 horas</strong> después de tu compra, siempre que el pedido no haya sido procesado o enviado.</p>
+    <p>Escríbenos a: <a href="/cdn-cgi/l/email-protection#d1b2b0bfb2b4bdb0b2b8bebfb4a291b6bdb8a5b2b9b4b5b3bea9ffb2bebc"><span class="__cf_email__" data-cfemail="c0a3a1aea3a5aca1a3a9afaea5b380a7aca9b4a3a8a5a4a2afb8eea3afad">[email&#160;protected]</span></a></p>
+
+    <!-- ── IMPORTANTE ─────────────────────────────────── -->
+    <h2 id="importante">Importante</h2>
+
+    <div class="legal-note">
+      <p>Asegúrate de capturar correctamente tu dirección. Si hay errores en la dirección o no hay quién reciba, la paquetería puede devolver el paquete y el reenvío podría generar un <strong>costo adicional</strong>.</p>
+    </div>
+
+    <!-- ── CONTACTO ───────────────────────────────────── -->
+    <h2 id="contacto">¿Necesitas ayuda?</h2>
+    <p>Puedes usar el chat del sitio para dudas rápidas o escribirnos desde el formulario de contacto.</p>
+    <ul>
+      <li>Para cancelaciones: <a href="/cdn-cgi/l/email-protection#c4a7a5aaa7a1a8a5a7adabaaa1b784a3a8adb0a7aca1a0a6abbceaa7aba9"><span class="__cf_email__" data-cfemail="6300020d00060f02000a0c0d061023040f0a17000b0607010c1b4d000c0e">[email&#160;protected]</span></a></li>
+      <li>O a través del <a href="#">formulario de contacto</a> disponible en nuestro sitio.</li>
+    </ul>
+
+  </main>
+
+  <!-- SIDEBAR TOC -->
+  <aside class="legal-toc" aria-label="Tabla de contenidos">
+    <p class="legal-toc__title">En esta página</p>
+    <ul class="legal-toc__list">
+      <li><a href="#cobertura" class="legal-toc__link">Envíos</a></li>
+      <li><a href="#donde-enviamos" class="legal-toc__link">¿A dónde enviamos?</a></li>
+      <li><a href="#costos" class="legal-toc__link">Costos de envío</a></li>
+      <li><a href="#tiempos" class="legal-toc__link">Tiempos de entrega</a></li>
+      <li><a href="#seguimiento" class="legal-toc__link">Seguimiento</a></li>
+      <li><a href="#devoluciones" class="legal-toc__link">Devoluciones y cambios</a></li>
+      <li><a href="#cuando-ayudamos" class="legal-toc__link">¿Cuándo sí te ayudamos?</a></li>
+      <li><a href="#cancelaciones" class="legal-toc__link">Cancelaciones</a></li>
+      <li><a href="#importante" class="legal-toc__link">Importante</a></li>
+      <li><a href="#contacto" class="legal-toc__link">¿Necesitas ayuda?</a></li>
+    </ul>
+  </aside>
+</div>
+
+ <footer class="footer">
+
+    <!-- Newsletter (centrado tipo container) -->
+    <section class="newsletter">
+      <div class="footer-container">
+        <div class="newsletter-content">
+          <div class="newsletter-left">
+            <h2 class="newsletter-title">Suscríbete a nuestro boletín</h2>
+            <p class="newsletter-description">
+              Entérate antes que nadie de nuestras novedades, promos exclusivas y todo lo que está por venir.
+            </p>
+          </div>
+
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Escribe tu correo electrónico" required>
+            <button type="submit" class="newsletter-button" data-text="Suscribirse">Suscribirse</button>
+          </form>
+          <p class="newsletter-help" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separador FULL WIDTH -->
+    <div class="footer-separator"></div>
+
+    <!-- Footer Content FULL WIDTH -->
+    <div class="footer-content footer-content--full">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img
+            src="images/logo_glitchedbox_horizontal.svg"
+            alt="Glitched Box"
+            loading="lazy"
+            decoding="async"
+            class="footer-logo-img footer-logo--dark"
+          >
+          <img
+            src="images/logo_glitchedbox_horizontal_black.svg"
+            alt="Glitched Box"
+            loading="lazy"
+            decoding="async"
+            class="footer-logo-img footer-logo--light"
+          >
+        </div>
+
+        <p class="footer-description">
+          Glitched Box es una marca mexicana de art toys inspirada en ilustraciones originales. Cada figura representa un personaje que llegó a nuestro mundo por error a través de un "glitch". El estilo mezcla lo kawaii con lo oscuro, creando una estética única y coleccionable.
+        </p>
+
+        <div class="footer-social">
+          <a href="https://www.facebook.com/p/Glitchedbox" class="social-link" aria-label="Facebook">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.971h-1.513c-1.491 0-1.956.93-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/glitchedbox/" class="social-link" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3 class="footer-heading">Quiénes somos</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">Nuestra historia</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3 class="footer-heading">Ayuda</h3>
+        <ul class="footer-links">
+          <li><a href="#">Seguimiento de pedido</a></li>
+          <li><a href="envios-devoluciones.html">Envíos y devoluciones</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3 class="footer-heading">Legal</h3>
+        <ul class="footer-links">
+          <li><a href="terms-conditions.html">Términos y condiciones</a></li>
+          <li><a href="privacy-policy.html">Política de privacidad</a></li>
+          <li><a href="shipping-policy.html">Política de envío</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3 class="footer-heading">Contacto</h3>
+          <a class="contact-button" href="contact.html" data-text="Contáctanos">Contáctanos</a>
+      </div>
+    </div>
+
+    <!-- Footer bottom FULL WIDTH -->
+    <div class="footer-bottom">
+      <p>© 2019 - <span id="footerYear"></span> Glitched Box. Todos los derechos reservados. Información exclusiva de Glitched Box</p>
+
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+    <span class="icon-wrap icon-wrap--24" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 4L4 12L5.41 13.41L11 7.83V20H13V7.83L18.59 13.41L20 12L12 4Z" fill="currentColor"/>
+      </svg>
+    </span>
+  </button>
+
+<script src="gb-core.js"></script>
+<script src="legal-template.js"></script>
+</body>
+</html>

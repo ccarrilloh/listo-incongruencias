@@ -1,0 +1,49 @@
+/* ============================================
+   register-styles.css — Glitched Box
+   Hereda todo de login-styles.css
+   Solo overrides específicos del registro
+   ============================================ */
+
+/* ── Fila nombre + apellidos (2 columnas, gap 8px) ─────────── */
+.register-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ── Términos — toggle a la izquierda, texto con link inline ── */
+.register-terms {
+  justify-content: flex-start;
+  gap: var(--size-3);
+  padding: 4px 0 0;
+}
+
+.register-terms .login-remember__label {
+  align-items: flex-start;
+}
+
+.register-terms .login-remember__text {
+  line-height: var(--lh-150);
+}
+
+.register-terms .login-field__forgot {
+  display: inline;
+  font-size: inherit;
+}
+
+.register-terms .field-error {
+  display: block;
+  padding-left: 40px; /* alinear con el texto, después del toggle */
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .register-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Botón volver top-bar ─────────────────────────────────── */
+.topbar-back {
+  margin-right: auto;
+}

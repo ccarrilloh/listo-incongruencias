@@ -1,0 +1,647 @@
+/* ============================================================
+   MY ACCOUNT (scoped)
+   Respeta tokens del gb-core.css
+   ============================================================ */
+
+.page-account{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ── Layout principal ──────────────────────────────────────── */
+
+/* Main: flex row, height 100% funciona porque html/body ya tienen height:100% en gb-core */
+.page-account .main-content{
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  /* sidebar toca el footer: el main ocupa toda la altura disponible */
+  min-height: 100%;
+}
+
+/* Sidebar: ancho fijo, fondo llena toda la altura del main */
+.page-account .account-sidebar{
+  width: 240px;
+  flex-shrink: 0;
+
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+
+  padding-top: var(--size-10);
+  padding-bottom: 0;
+}
+
+/* Contenido derecho: crece, padding lateral igual al del layout__container del core en desktop */
+.page-account .account-content-wrap{
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Nav sidebar ───────────────────────────────────────────── */
+
+.page-account .account-nav{
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2);
+  padding: 0;
+  margin: 0;
+}
+
+.page-account .account-link{
+  display: flex;
+  align-items: center;
+  gap: var(--size-3);
+
+  /* padding-right mantiene aire, padding-left alinea texto con el logo del navbar */
+  padding: var(--size-4) var(--size-5);
+  padding-left: calc(5rem + 6px); /* 5rem del layout__container + 6px del padding del breadcrumb-link */
+
+  color: var(--color-text-muted);
+  text-decoration: none;
+
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.page-account .account-link:hover,
+.page-account .account-link:focus-visible{
+  background: var(--accent-purple);
+  color: #fff;
+  border-left-color: var(--accent-purple);
+  outline: none;
+}
+
+.page-account .account-link.is-active{
+  background: var(--accent-purple-soft);
+  color: var(--color-text);
+  border-left-color: var(--accent-green);
+}
+
+.page-account .account-link--danger{
+  color: var(--color-text-muted);
+}
+.page-account .account-link--danger:hover,
+.page-account .account-link--danger:focus-visible{
+  background: var(--accent-purple);
+  color: #fff;
+  border-left-color: var(--accent-purple);
+}
+
+/* ── Contenido derecho ─────────────────────────────────────── */
+
+.page-account .account-content{
+  padding-top: var(--size-6);
+  padding-bottom: 80px; /* espacio generoso antes del footer ~= 5rem */
+  /* mismo padding lateral que usa layout__container del core en desktop (5rem) */
+  padding-left: 5rem;
+  padding-right: 5rem;
+  min-width: 0;
+}
+
+.page-account .account-header{
+  margin: 0 0 var(--size-8) 0;
+}
+
+.page-account .account-title{
+  font-size: var(--h-lg);
+  line-height: var(--lh-110);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* ── Orders card ───────────────────────────────────────────── */
+
+.page-account .orders-card{
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-16, 16px);
+  box-shadow: var(--shadow-1, 0 10px 30px rgba(0,0,0,.25));
+  overflow: hidden;
+}
+
+.page-account .orders-table-wrap{
+  overflow-x: auto;
+}
+
+.page-account .orders-table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+.page-account .orders-table thead th{
+  text-align: left;
+  font-size: var(--t-sm);
+  color: var(--color-text);
+  padding: var(--size-6) var(--size-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-account .orders-table tbody td{
+  padding: var(--size-6) var(--size-6);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  color: var(--color-text);
+  font-size: var(--t-rg);
+  vertical-align: middle;
+}
+
+.page-account .orders-table tbody tr:last-child td{
+  border-bottom: 0;
+}
+
+/* ── Thumbs ────────────────────────────────────────────────── */
+
+.page-account .thumbs{
+  display: inline-flex;
+  gap: var(--size-2);
+}
+.page-account .thumb{
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-8, 8px);
+  background: color-mix(in srgb, var(--color-text) 18%, transparent);
+  border: 1px solid var(--color-border);
+}
+
+/* ── Status pills ──────────────────────────────────────────── */
+
+.page-account .status-pill{
+  display: inline-flex;
+  align-items: center;
+  padding: var(--size-2) var(--size-4);
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  line-height: var(--lh-120);
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+.page-account .status-pill--sent{
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #10b981;
+}
+.page-account .status-pill--processing{
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #f59e0b;
+}
+.page-account .status-pill--canceled{
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+}
+.page-account .status-pill--delivered{
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #22c55e;
+}
+
+/* ── Link "Ver más" ────────────────────────────────────────── */
+
+.page-account .orders-link{
+  color: var(--color-input-focus);
+  text-decoration: none;
+  font-weight: 600;
+}
+.page-account .orders-link:hover{
+  text-decoration: underline;
+}
+
+/* Cancelar el margin-top del footer que viene del gb-core — en páginas de cuenta no hay espacio entre el main y el footer */
+.page-account ~ .footer,
+.page-account .footer{
+  margin-top: 0;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+/* ── Responsive: navegación móvil/tablet (< 900px) ────────────── */
+
+@media (max-width: 900px) {
+
+  /* Layout: columna, sin altura mínima */
+  .page-account .main-content {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* SIDEBAR: ocupa toda la pantalla por defecto en mobile */
+  .page-account .account-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: none;
+    padding-top: var(--size-6);
+    /* En mobile es la "pantalla A" — visible por defecto */
+    display: block;
+  }
+
+  /* SIDEBAR: se oculta cuando estamos en la vista de detalle */
+  .page-account .account-sidebar.account-sidebar--hidden {
+    display: none;
+  }
+
+  /* CONTENIDO: oculto por defecto en mobile (pantalla B) */
+  .page-account .account-content-wrap {
+    display: none;
+  }
+
+  /* CONTENIDO: visible cuando está activo */
+  .page-account .account-content-wrap.account-content--visible {
+    display: block;
+    width: 100%;
+  }
+
+  /* Links del sidebar: más grandes y con separador, fáciles de tocar */
+  .page-account .account-link {
+    padding: var(--size-5) var(--size-6);
+    padding-left: var(--size-6);
+    border-left: none;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    font-size: var(--t-rg);
+    justify-content: space-between;
+  }
+
+  /* Chevron derecho en cada link del sidebar (indica navegación) */
+  .page-account .account-link::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--color-text-muted);
+    border-top: 2px solid var(--color-text-muted);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .page-account .account-link:hover::after,
+  .page-account .account-link:focus-visible::after {
+    border-color: #fff;
+  }
+
+  /* Link activo en mobile: border-bottom verde en lugar del border-left */
+  .page-account .account-link.is-active {
+    border-left: none;
+    border-bottom: 3px solid var(--accent-green);
+    background: var(--accent-purple-soft);
+    color: var(--color-text);
+  }
+
+  /* Título del sidebar en mobile */
+  .page-account .account-nav::before {
+    content: 'Mi cuenta';
+    display: block;
+    font-size: var(--h-md);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    padding: var(--size-4) var(--size-6) var(--size-6);
+    line-height: var(--lh-110);
+  }
+
+  /* Botón Atrás: inline junto al título, solo visible en mobile */
+  .account-back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-1);
+    transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+  }
+  .account-back-btn:hover {
+    color: var(--accent-purple);
+    background: var(--accent-purple-soft);
+  }
+
+  /* Header: flex row para alinear botón + título */
+  .page-account .account-header {
+    display: flex;
+    align-items: center;
+    gap: var(--size-3);
+    margin-bottom: var(--size-6);
+  }
+
+  /* Padding del contenido en mobile */
+  .page-account .account-content {
+    padding-left: var(--size-5);
+    padding-right: var(--size-5);
+    padding-bottom: 60px;
+  }
+
+  .page-account .orders-table {
+    min-width: 760px;
+  }
+}
+
+/* Desktop: ocultar botón Atrás siempre */
+@media (min-width: 901px) {
+  .account-back-btn {
+    display: none;
+  }
+}
+
+
+/* ── Fix: respetar atributo [hidden] — sin esto display:flex lo sobreescribe ── */
+[hidden] { display: none !important; }
+
+/* ── Profile rows (edición inline) ──────────────────────────── */
+
+.profile-row {
+  border-bottom: 1px solid var(--color-border);
+}
+.profile-row--last {
+  border-bottom: 0;
+}
+
+.profile-row__view {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--size-6) var(--size-8);
+  gap: var(--size-5);
+}
+
+.profile-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1);
+  min-width: 0;
+}
+
+.profile-row__label {
+  font-size: var(--t-sm);
+  color: var(--color-text-muted);
+}
+
+.profile-row__value {
+  font-size: var(--t-rg);
+  color: var(--color-text);
+}
+
+.profile-row__btn-edit {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--color-input-focus);
+  padding: var(--size-1) var(--size-2);
+  border-radius: var(--radius-4, 4px);
+  transition: opacity 140ms ease;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.profile-row__btn-edit:hover { opacity: 0.75; }
+.profile-row__btn-edit--danger { color: #ef4444; }
+
+.profile-row__edit {
+  padding: var(--size-5) var(--size-8) var(--size-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  border-top: 1px solid var(--color-border);
+  animation: slideDown 180ms ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.profile-row__edit-desc {
+  font-size: var(--t-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.profile-row__input {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--size-3) var(--size-4);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-8, 8px);
+  color: var(--color-text);
+  font-size: var(--t-rg);
+  font-family: inherit;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+  outline: none;
+}
+.profile-row__input:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px var(--accent-purple-glow);
+}
+
+.profile-row__actions {
+  display: flex;
+  gap: var(--size-3);
+  align-items: center;
+}
+
+.profile-row__btn-save {
+  padding: var(--size-3) var(--size-6);
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: none;
+  border-radius: var(--radius-8, 8px);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+.profile-row__btn-save:hover { opacity: 0.85; }
+
+.profile-row__btn-cancel {
+  padding: var(--size-3) var(--size-5);
+  background: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-8, 8px);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+.profile-row__btn-cancel:hover { background: var(--color-surface-2); }
+
+.profile-row--open {
+  background: color-mix(in srgb, var(--color-surface) 60%, var(--accent-purple-soft) 40%);
+}
+
+/* ── Toast ───────────────────────────────────────────────────── */
+#profile-toast {
+  position: fixed;
+  bottom: var(--size-8);
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: var(--size-3) var(--size-6);
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 999;
+  white-space: nowrap;
+}
+#profile-toast.profile-toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Dirección: formulario grid ──────────────────────────────── */
+.addr-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-3);
+  max-width: 520px;
+}
+
+.addr-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--size-4) center;
+  padding-right: var(--size-9);
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.addr-form-grid .profile-row__input {
+  max-width: 100%;
+}
+
+/* ── Logout Card ─────────────────────────────────────────────── */
+
+.logout-card-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 var(--size-8);
+}
+
+.logout-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-16, 16px);
+  box-shadow: var(--shadow-1, 0 10px 30px rgba(0,0,0,.25));
+
+  padding: 40px;
+  max-width: 526px;
+  width: 100%;
+  gap: 0;
+}
+
+/* Imagen: 446px = 526px card - 40px*2 padding */
+.logout-card__portal {
+  width: 446px;
+  height: 446px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Gap 24px entre imagen y título */
+.logout-card__title {
+  font-size: var(--h-md);
+  line-height: var(--lh-110);
+  margin: 24px 0 0;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+/* Gap 12px entre título y descripción */
+.logout-card__desc {
+  font-size: var(--t-rg);
+  color: var(--color-text-muted);
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+/* Gap 32px entre descripción y botones, gap 12px entre botones */
+.logout-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+/* Botón base */
+.logout-btn {
+  display: block;
+  width: 100%;
+  padding: var(--size-4) var(--size-6);
+  border-radius: var(--radius-8, 8px);
+  font-size: var(--t-rg);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
+  border: 1px solid transparent;
+}
+
+/* "Seguir navegando" — morado (primario) */
+.logout-btn--primary {
+  background: var(--accent-purple);
+  color: #fff;
+  border-color: var(--accent-purple);
+}
+.logout-btn--primary:hover {
+  opacity: 0.88;
+}
+
+/* "Cerrar sesión" — borde sutil → rojo en hover */
+.logout-btn--danger {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border-strong, var(--color-border));
+}
+.logout-btn--danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+@media (max-width: 900px) {
+  .logout-card-wrap {
+    padding: var(--size-6) var(--size-4);
+  }
+  .logout-card {
+    padding: 24px;
+  }
+  .logout-card__portal {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ── Sidebar icons ───────────────────────────────────────────── */
+.account-link__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+/* ── Preferencias: select inline ─────────────────────────────── */
+.pref-select {
+  max-width: 400px;
+}

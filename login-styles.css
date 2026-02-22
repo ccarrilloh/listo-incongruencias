@@ -1,0 +1,609 @@
+.top-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.top-bar__content {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--size-3);
+  padding: var(--size-2) 0;
+}
+
+
+
+
+/* ── Body flex para que main se estire hasta el footer ───── */
+body:has(.login-main) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body:has(.login-main) .login-main {
+  flex: 1;
+}
+
+/* ============================================
+   login-styles.css — Glitched Box
+   Valores basados en Figma. Sin hardcodear colores.
+   ============================================ */
+
+/* ── Layout split ─────────────────────────────────────────── */
+.login-main {
+  display: flex;
+  flex: 1;
+  flex-grow: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.login-split {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* ── Lado visual ──────────────────────────────────────────── */
+.login-visual {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+/* inner ocupa el alto exacto del panel, sin sticky que desalinea */
+.login-visual__inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-visual__inner::before {
+  display: none;
+}
+
+/* imagen se ve completa sin recortes */
+.login-visual__character {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  margin-top: -50px;
+}
+
+/* Dark/light image switching */
+.login-visual__character--light { display: none; }
+.login-visual__character--dark  { display: block; }
+
+:root[data-theme="light"] .login-visual__character--dark  { display: none; }
+:root[data-theme="light"] .login-visual__character--light { display: block; }
+:root[data-theme="light"] .login-visual { background: #fff; }
+
+@keyframes login-breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.03); }
+}
+
+/* brand/logo/tagline removidos del lado visual */
+
+/* ── Lado formulario ──────────────────────────────────────── */
+/* padding 40px en todos lados (Figma img1) */
+.login-form-side {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px;
+  padding-top: var(--size-9); /* 48px desde arriba */
+  background: var(--color-bg);
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 412px;
+  display: flex;
+  flex-direction: column;
+  /* gap 48px entre bloques: título+form | divisor | social (Figma img1) */
+  gap: 48px;
+}
+
+/* ── Encabezado ───────────────────────────────────────────── */
+.login-header {
+  margin: 0;
+}
+
+.login-title {
+  font-size: var(--h-md, 1.5rem);
+  font-weight: 700;
+  line-height: var(--lh-120);
+  color: var(--color-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.login-subtitle {
+  display: none;
+}
+
+/* ── Bloque superior: título + formulario (gap 24px, Figma img2) */
+.login-top-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Formulario: inputs + recordar + submit (gap 8px, Figma img3) */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Campos de input ──────────────────────────────────────── */
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* labels ocultos en Figma — placeholder cumple la función */
+.login-field__label,
+.login-field__label-row {
+  display: none;
+}
+
+.login-field__forgot {
+  font-size: var(--t-sm);
+  color: var(--color-input-focus);
+  text-decoration: none;
+  transition: opacity var(--dur-1) var(--ease-out);
+}
+
+.login-field__forgot:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+/* padding 16px lateral, 14px vertical (Figma img4) */
+.login-field__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-1);
+  color: var(--color-text);
+  font-size: var(--t-rg);
+  font-family: inherit;
+  box-sizing: border-box;
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.login-field__input::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.login-field__input:focus {
+  outline: none;
+  border-color: var(--color-input-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.login-field__input.is-error {
+  border-color: #ef4444;
+}
+
+.login-field__password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* padding-right fijo en todos los estados — sin importar type=text o type=password */
+.login-field__password-wrap .login-field__input {
+  padding-right: 48px !important;
+  flex: 1;
+}
+
+.login-field__eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  z-index: 3;
+  flex-shrink: 0;
+  transition: color var(--dur-1) var(--ease-out);
+  line-height: 0;
+}
+
+.login-field__eye svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.login-field__eye:hover {
+  color: #fff;
+}
+
+:root[data-theme="light"] .login-field__eye {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="light"] .login-field__eye:hover {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.login-field__error {
+  font-size: var(--t-sm);
+  color: #ef4444;
+  min-height: 1.2em;
+  padding: 2px 0 0;
+}
+
+/* ── Fila recordar + ¿olvidaste? (padding 16px, space-between, Figma img4) */
+.login-remember {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 0;
+}
+
+.login-remember .login-field__forgot {
+  display: block;
+}
+
+.login-remember__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-remember__checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* toggle switch (Figma muestra toggle, no checkbox) */
+.login-remember__custom {
+  width: 32px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  position: relative;
+  flex-shrink: 0;
+  transition: background var(--dur-2) var(--ease-out);
+}
+
+.login-remember__custom::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-text);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.login-remember__checkbox:checked + .login-remember__custom {
+  background: var(--color-input-focus);
+}
+
+.login-remember__checkbox:checked + .login-remember__custom::after {
+  transform: translateX(14px);
+}
+
+.login-remember__text {
+  font-size: var(--t-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ── Botón submit ─────────────────────────────────────────── */
+.login-submit {
+  margin-top: calc(var(--size-6) - 8px);
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-1);
+  border: 1px solid var(--accent-purple-border);
+  background: var(--accent-purple-soft);
+  color: var(--color-text);
+  font-size: var(--t-rg);
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--accent-purple-glow);
+  /* glitch */
+  position: relative;
+  overflow: hidden;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.login-submit::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: inherit;
+  background: transparent;
+  z-index: 1;
+  text-shadow: -2px -2px 0 currentColor, 2px 2px 0 currentColor;
+  --slice-0: inset(50% 50% 50% 50%);
+  --slice-1: inset(80% -6px 0 0);
+  --slice-2: inset(50% -6px 30% 0);
+  --slice-3: inset(10% -6px 85% 0);
+  --slice-4: inset(40% -6px 43% 0);
+  --slice-5: inset(80% -6px 5% 0);
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+.login-submit:hover::after {
+  animation: glitch 0.6s steps(2, end) 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .login-submit:hover {
+    background: var(--accent-purple);
+    color: #fff;
+    border-color: var(--accent-purple-border);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--accent-purple) 22%, transparent),
+      0 0 18px color-mix(in srgb, var(--accent-purple) 14%, transparent);
+    transform: translateY(-1px);
+  }
+}
+
+.login-submit:active {
+  background: color-mix(in srgb, var(--accent-purple) 85%, #000 15%);
+  border-color: var(--accent-purple-border);
+  color: #fff;
+  transform: translateY(1px);
+}
+
+.login-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Divisor: línea | o | línea, gap 12px entre elementos ── */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+.login-divider__text {
+  font-size: var(--t-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Bloque social (Figma img6/7: borde contenedor, gap 12px, padding 16px) */
+.login-social-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-social {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-social__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-3);
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  /* igual que .btn de product-card */
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-1);
+  color: var(--color-text);
+  font-size: var(--t-rg);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+/* hover: igual que product-card .btn:hover — morado sólido */
+.login-social__btn:hover {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: #fff;
+}
+
+/* Iconos SVG (Google y Facebook) → blanco sólido en hover */
+/* Google: todos los paths a blanco en hover */
+.login-social__btn:hover .icon-google__path {
+  fill: white !important;
+}
+
+/* Facebook: círculo a blanco, F al color del hover (se "funde" con el fondo) */
+.login-social__btn:hover .icon-fb__circle {
+  fill: white !important;
+}
+.login-social__btn:hover .icon-fb__letter {
+  fill: var(--accent-purple) !important;
+}
+
+.login-social__btn:active {
+  background: color-mix(in srgb, var(--accent-purple) 85%, #000 15%);
+  border-color: var(--accent-purple);
+  color: #fff;
+}
+
+/* ── Link a registro ──────────────────────────────────────── */
+.login-register-link {
+  text-align: center;
+  font-size: var(--t-sm);
+  color: var(--color-text-secondary);
+}
+
+.login-register-link__accent {
+  color: var(--color-input-focus);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity var(--dur-1) var(--ease-out);
+}
+
+.login-register-link__accent:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+/* ── Tablet: mantiene 2 columnas con imagen, reduce paddings ─ */
+@media (max-width: 64rem) {
+  .login-split {
+    grid-template-columns: 40% 60%;
+  }
+
+  .login-form-side {
+    padding: var(--size-7) var(--size-6);
+    padding-top: var(--size-8);
+  }
+
+  .login-form-container {
+    gap: 32px;
+  }
+}
+
+/* ── Mobile: columna única, imagen oculta ─────────────────── */
+@media (max-width: 53.75rem) {
+  .login-split {
+    grid-template-columns: 1fr;
+  }
+
+  .login-visual {
+    display: none;
+  }
+
+  .login-form-side {
+    padding: var(--size-8) var(--size-6);
+    align-items: center;
+    min-height: calc(100vh - 120px);
+  }
+
+  .login-form-container {
+    max-width: 440px;
+    width: 100%;
+    gap: 24px;
+  }
+}
+
+/* ── Mobile pequeño ───────────────────────────────────────── */
+@media (max-width: 36rem) {
+  .login-form-side {
+    padding: var(--size-7) var(--size-5);
+    padding-top: var(--size-8);
+    align-items: flex-start;
+  }
+
+  .login-form-container {
+    max-width: 100%;
+  }
+
+  .login-title {
+    font-size: var(--h-md, 1.5rem);
+  }
+
+  .login-social__btn {
+    font-size: var(--t-sm);
+  }
+}
+
+/* ── Eliminar margin-top del footer (gb-core lo tiene en --size-10) ── */
+body:has(.login-main) .footer {
+  margin-top: 0;
+}
+
+/* ── Errores inline por campo (igual que contact.css) ────── */
+.field-error {
+  display: block;
+  font-size: var(--t-sm);
+  color: #ef4444;
+  font-weight: 500;
+  margin-top: 4px;
+  animation: field-error-in 180ms var(--ease-out);
+}
+.field-error:empty { display: none; }
+
+@keyframes field-error-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.input-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+.input-ok {
+  border-color: var(--color-input-focus) !important;
+}
+
+/* ── Ojo: estado show/hide ─────────────────────────────────── */
+.login-field__eye .eye-icon--hide { display: none; }
+.login-field__eye.is-visible .eye-icon--show { display: none; }
+.login-field__eye.is-visible .eye-icon--hide { display: block; }
+
+/* ── Botón volver top-bar ─────────────────────────────────── */
+.topbar-back {
+  margin-right: auto;
+}

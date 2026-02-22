@@ -1,0 +1,350 @@
+/* ============================================
+   favorites.css — Glitched Box
+   Usa tokens de gb-core.css. Sin valores hardcodeados.
+   ============================================ */
+
+/* ============================================
+   §1  PAGE HEADER
+   ============================================ */
+.favorites-header {
+  padding: var(--size-7) 0 var(--size-5);
+}
+
+.favorites-header__inner {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-5);
+  flex-wrap: wrap;
+}
+
+.favorites-header__title {
+  font-size: var(--h-lg);
+  font-weight: 900;
+  line-height: var(--lh-110);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.favorites-header__count {
+  font-size: var(--t-rg);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* ============================================
+   §2  PRODUCT GRID
+   Extiende .grid--products de gb-core con
+   más columnas para pantallas grandes
+   ============================================ */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--size-6);
+  margin-bottom: var(--size-11);
+}
+
+@media (max-width: 72rem) {
+  .favorites-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--size-5);
+  }
+}
+
+@media (max-width: 30rem) {
+  .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--size-4);
+  }
+}
+
+/* ============================================
+   §3  CARD BASE — posición y wishlist-btn flotante
+   ============================================ */
+.favorites-grid .product-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wishlist-btn = quitar de favoritos, flota arriba derecha igual que all-products */
+.favorites-grid .wishlist-btn {
+  position: absolute;
+  top: var(--size-6);
+  right: var(--size-6);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: var(--shadow-1);
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.favorites-grid .wishlist-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.favorites-grid .wishlist-btn svg path {
+  fill: #e11d48;
+  stroke: #e11d48;
+}
+
+.favorites-grid .wishlist-btn:hover {
+  transform: scale(1.1);
+  background: #fff0f3;
+}
+
+/* ============================================
+   §4  CARD ACTIONS (botones dentro de la card)
+   Los product-card ya están definidos en home.css
+   Solo agregamos lo específico de favorites
+   ============================================ */
+.fav-card__actions {
+  display: flex;
+  gap: var(--size-3);
+  margin-top: var(--size-5);
+  align-items: center;
+}
+
+.fav-card__add-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-2);
+  padding: var(--size-3) var(--size-4);
+  border-radius: var(--radius-2);
+  border: 2px solid var(--accent-purple);
+  background: var(--accent-purple);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--t-sm);
+  cursor: pointer;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+  white-space: nowrap;
+}
+
+.fav-card__add-btn:hover {
+  background: color-mix(in srgb, var(--accent-purple) 85%, white);
+  border-color: var(--accent-purple);
+  transform: translateY(-1px);
+}
+
+.fav-card__add-btn:active {
+  transform: translateY(0);
+}
+
+/* fav-card__remove-btn ahora usa .wishlist-btn (definido arriba) */
+
+/* ============================================
+   §4  BOTÓN FAVORITE-BUTTON (en cards de otras páginas)
+   Overlay sobre la imagen, estilo pill/badge
+   ============================================ */
+.favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-2);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.favorite-button:hover {
+  color: var(--Favourite, #ef4444);
+  border-color: var(--Favourite, #ef4444);
+  background: var(--status-danger-bg, rgba(239, 68, 68, 0.125));
+  transform: scale(1.08);
+}
+
+.favorite-button:active {
+  transform: scale(0.96);
+}
+
+/* Estado activo: ya está en favoritos */
+.favorite-button.is-favorite {
+  color: var(--Favourite, #ef4444);
+  border-color: var(--Favourite, #ef4444);
+  background: var(--status-danger-bg, rgba(239, 68, 68, 0.125));
+}
+
+/* Variante sobre card (positioned) */
+.product-card__media .favorite-button {
+  position: absolute;
+  top: var(--size-3);
+  right: var(--size-3);
+  z-index: 2;
+}
+
+/* ============================================
+   §5  BADGE DE FAVORITOS EN HEADER
+   Mismo patrón que .cart-badge de gb-core
+   ============================================ */
+.favorites-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--Favourite, #ef4444);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(40%, -40%);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.favorites-badge.show {
+  display: flex;
+}
+
+/* ============================================
+   §6  ESTADO VACÍO
+   ============================================ */
+.favorites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-5);
+  padding: var(--size-11) var(--size-6);
+  text-align: center;
+}
+
+/* Ocultar cuando gb-favorites.js pone hidden attribute */
+.favorites-empty[hidden] {
+  display: none !important;
+}
+
+.favorites-empty__icon {
+  width: 64px;
+  height: 64px;
+  color: var(--color-border-strong);
+}
+
+.favorites-empty__title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: var(--lh-110);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.favorites-empty__desc {
+  font-size: var(--t-rg);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-150);
+  max-width: 480px;
+  margin: 0;
+}
+
+.favorites-empty__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2);
+  padding: var(--size-4) var(--size-7);
+  background: var(--accent-purple);
+  border: 2px solid var(--accent-purple);
+  border-radius: var(--radius-2);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--t-rg);
+  text-decoration: none;
+  margin-top: var(--size-6);
+  transition:
+    background var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+  /* glitch */
+  position: relative;
+  overflow: hidden;
+}
+
+.favorites-empty__cta::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: inherit;
+  background: transparent;
+  z-index: 1;
+  text-shadow: -2px -2px 0 currentColor, 2px 2px 0 currentColor;
+  --slice-1: inset(80% -6px 0 0);
+  --slice-2: inset(50% -6px 30% 0);
+  --slice-3: inset(10% -6px 85% 0);
+  --slice-4: inset(40% -6px 43% 0);
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+.favorites-empty__cta:hover::after {
+  animation: glitch 0.6s steps(2, end) 1;
+}
+
+.favorites-empty__cta:hover {
+  background: color-mix(in srgb, var(--accent-purple) 85%, white);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   §7  SCROLL TO TOP
+   Mismo patrón que gb-core, usando tokens
+   ============================================ */
+.scroll-top {
+  position: fixed;
+  bottom: var(--size-7);
+  right: var(--size-7);
+  width: 48px;
+  height: 48px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text);
+  z-index: 100;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.scroll-top:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent-border);
+  transform: translateY(-3px);
+}

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliminar cuenta - Glitched Box</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gb-core.css" />
+  <link rel="stylesheet" href="my-account.css" />
+  <style>
+    /* ── Layout centrado sin sidebar ─────────────────────────── */
+    .delete-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .delete-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--size-5) var(--size-8);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .delete-header__logo img {
+      height: 36px;
+      width: auto;
+    }
+
+    .delete-header__exit {
+      background: none;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 999px;
+      padding: var(--size-3) var(--size-5);
+      color: var(--color-text);
+      font-size: var(--t-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+    .delete-header__exit:hover {
+      background: var(--color-surface-2);
+    }
+
+    .delete-body {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--size-11) var(--size-5);
+    }
+
+    .delete-card {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* ── Step 1: razones ─────────────────────────────────────── */
+    #step-reasons {
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-6);
+    }
+
+    .delete-title {
+      font-size: var(--h-lg);
+      font-weight: 700;
+      line-height: var(--lh-110);
+      margin: 0 0 var(--size-2);
+      text-align: center;
+    }
+
+    .delete-subtitle {
+      font-size: var(--t-rg);
+      color: var(--color-text-muted);
+      text-align: center;
+      margin: 0 0 var(--size-4);
+    }
+
+    .reason-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-3);
+    }
+
+    .reason-option {
+      display: flex;
+      align-items: center;
+      gap: var(--size-4);
+      padding: var(--size-5) var(--size-6);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-16, 16px);
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+      text-align: left;
+      width: 100%;
+      color: var(--color-text);
+      font-size: var(--t-rg);
+      font-family: inherit;
+    }
+    .reason-option:hover {
+      border-color: var(--color-border-strong);
+      background: var(--color-surface-2);
+    }
+    .reason-option.is-selected {
+      border-color: var(--accent-purple);
+      background: var(--accent-purple-soft);
+    }
+
+    .reason-option__radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--color-border-strong);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .reason-option.is-selected .reason-option__radio {
+      border-color: var(--accent-purple);
+      background: var(--accent-purple);
+    }
+    .reason-option.is-selected .reason-option__radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .delete-btn-continue {
+      width: 100%;
+      padding: var(--size-5);
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-16, 16px);
+      font-size: var(--t-rg);
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 140ms ease;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .delete-btn-continue.is-enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .delete-btn-continue.is-enabled:hover {
+      opacity: 0.88;
+    }
+
+    /* ── Step 2: confirmación final ──────────────────────────── */
+    #step-confirm {
+      display: none;
+      flex-direction: column;
+      gap: var(--size-6);
+      text-align: center;
+    }
+    #step-confirm.is-active {
+      display: flex;
+    }
+
+    .delete-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .delete-warning {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: var(--radius-16, 16px);
+      padding: var(--size-5) var(--size-6);
+      text-align: left;
+    }
+    .delete-warning p {
+      margin: 0;
+      font-size: var(--t-sm);
+      color: var(--color-text-muted);
+      line-height: var(--lh-150);
+    }
+    .delete-warning p + p {
+      margin-top: var(--size-3);
+    }
+    .delete-warning strong {
+      color: #ef4444;
+    }
+
+    .delete-confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-3);
+    }
+
+    .delete-btn-final {
+      width: 100%;
+      padding: var(--size-5);
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-16, 16px);
+      font-size: var(--t-rg);
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 140ms ease;
+    }
+    .delete-btn-final:hover { opacity: 0.88; }
+
+    .delete-btn-back {
+      width: 100%;
+      padding: var(--size-5);
+      background: none;
+      color: var(--color-text);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-16, 16px);
+      font-size: var(--t-rg);
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+    .delete-btn-back:hover { background: var(--color-surface-2); }
+
+    /* ── Step 3: cuenta eliminada ────────────────────────────── */
+    #step-deleted {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--size-6);
+      text-align: center;
+    }
+    #step-deleted.is-active {
+      display: flex;
+    }
+
+    .deleted-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deleted-title {
+      font-size: var(--h-md);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .deleted-desc {
+      font-size: var(--t-rg);
+      color: var(--color-text-muted);
+      margin: 0;
+      max-width: 400px;
+      line-height: var(--lh-150);
+    }
+
+    .deleted-btn-home {
+      padding: var(--size-4) var(--size-8);
+      background: var(--accent-purple);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-size: var(--t-rg);
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 140ms ease;
+    }
+    .deleted-btn-home:hover { opacity: 0.85; }
+  </style>
+</head>
+<body class="delete-page">
+
+  <!-- Header minimalista igual que Airbnb -->
+  <header class="delete-header">
+    <a class="delete-header__logo" href="index.html" aria-label="Glitched Box - Inicio">
+      <img
+        src="images/logo_glitchedbox_horizontal.svg"
+        data-logo-dark="images/logo_glitchedbox_horizontal.svg"
+        data-logo-light="images/logo_glitchedbox_horizontal_black.svg"
+        id="deleteLogo"
+        alt="Glitched Box"
+      />
+    </a>
+    <button class="delete-header__exit" onclick="history.back()">Salir</button>
+  </header>
+
+  <div class="delete-body">
+    <div class="delete-card">
+
+      <!-- STEP 1: Razones -->
+      <div id="step-reasons">
+        <div>
+          <h1 class="delete-title">¿Por qué quieres<br>eliminar tu cuenta?</h1>
+          <p class="delete-subtitle">Tu respuesta nos ayuda a mejorar Glitched Box.</p>
+        </div>
+
+        <div class="reason-list" id="reasonList">
+          <button class="reason-option" data-reason="no-uso" type="button">
+            <span class="reason-option__radio"></span>
+            Ya no compro en Glitched Box.
+          </button>
+          <button class="reason-option" data-reason="privacidad" type="button">
+            <span class="reason-option__radio"></span>
+            Preocupaciones de privacidad o seguridad.
+          </button>
+          <button class="reason-option" data-reason="otra-cuenta" type="button">
+            <span class="reason-option__radio"></span>
+            Utilizo otra cuenta.
+          </button>
+          <button class="reason-option" data-reason="experiencia" type="button">
+            <span class="reason-option__radio"></span>
+            Tuve una mala experiencia.
+          </button>
+          <button class="reason-option" data-reason="otro" type="button">
+            <span class="reason-option__radio"></span>
+            Otro motivo.
+          </button>
+        </div>
+
+        <button class="delete-btn-continue" id="btnContinue" type="button">
+          Continuar
+        </button>
+      </div>
+
+      <!-- STEP 2: Confirmación -->
+      <div id="step-confirm">
+        <div class="delete-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3C8.82 3 3 8.82 3 16s5.82 13 13 13 13-5.82 13-13S23.18 3 16 3zm1 19h-2v-2h2v2zm0-4h-2V10h2v8z" fill="#ef4444"/>
+          </svg>
+        </div>
+
+        <div>
+          <h2 class="delete-title" style="font-size: var(--h-md);">Antes de continuar</h2>
+          <p class="delete-subtitle" style="margin:0;">Esta acción es permanente e irreversible.</p>
+        </div>
+
+        <div class="delete-warning">
+          <p><strong>Al eliminar tu cuenta:</strong></p>
+          <p>• Tu historial de pedidos y datos personales serán borrados permanentemente.</p>
+          <p>• No podrás recuperar tus listas de favoritos ni tu carrito guardado.</p>
+          <p>• Se cancelarán todos los pedidos pendientes de procesamiento.</p>
+          <p>• No podrás volver a usar este correo electrónico para registrarte.</p>
+        </div>
+
+        <div class="delete-confirm-actions">
+          <button class="delete-btn-final" id="btnDeleteFinal" type="button">
+            Sí, eliminar mi cuenta
+          </button>
+          <button class="delete-btn-back" id="btnBack" type="button">
+            Cancelar
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Cuenta eliminada -->
+      <div id="step-deleted">
+        <div class="deleted-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M20 4C11.163 4 4 11.163 4 20s7.163 16 16 16 16-7.163 16-16S28.837 4 20 4zm-2 22l-6-6 1.414-1.414L18 23.172l8.586-8.586L28 16l-10 10z" fill="var(--color-text-muted)"/>
+          </svg>
+        </div>
+
+        <h2 class="deleted-title">Tu cuenta ha sido eliminada</h2>
+        <p class="deleted-desc">
+          Lamentamos verte partir. Todos tus datos han sido eliminados de acuerdo con nuestra política de privacidad. Esperamos verte de nuevo algún día.
+        </p>
+
+        <a href="index.html" class="deleted-btn-home">Ir al inicio</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Theme sync con gb-core
+    const savedTheme = localStorage.getItem('gb-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const logo = document.getElementById('deleteLogo');
+    if (logo) {
+      logo.src = savedTheme === 'light'
+        ? logo.dataset.logoLight
+        : logo.dataset.logoDark;
+    }
+
+    // Lógica del flujo
+    const reasonList   = document.getElementById('reasonList');
+    const btnContinue  = document.getElementById('btnContinue');
+    const btnBack      = document.getElementById('btnBack');
+    const btnDeleteFinal = document.getElementById('btnDeleteFinal');
+
+    const stepReasons  = document.getElementById('step-reasons');
+    const stepConfirm  = document.getElementById('step-confirm');
+    const stepDeleted  = document.getElementById('step-deleted');
+
+    let selectedReason = null;
+
+    // Selección de razón
+    reasonList.querySelectorAll('.reason-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        reasonList.querySelectorAll('.reason-option').forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        selectedReason = btn.dataset.reason;
+        btnContinue.classList.add('is-enabled');
+      });
+    });
+
+    // Step 1 → Step 2
+    btnContinue.addEventListener('click', () => {
+      if (!selectedReason) return;
+      stepReasons.style.display = 'none';
+      stepConfirm.classList.add('is-active');
+    });
+
+    // Step 2 → Step 1 (cancelar)
+    btnBack.addEventListener('click', () => {
+      stepConfirm.classList.remove('is-active');
+      stepReasons.style.display = 'flex';
+    });
+
+    // Step 2 → Step 3 (eliminar)
+    btnDeleteFinal.addEventListener('click', () => {
+      stepConfirm.classList.remove('is-active');
+      stepDeleted.classList.add('is-active');
+    });
+  </script>
+</body>
+</html>
